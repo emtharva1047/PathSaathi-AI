@@ -404,3 +404,76 @@ def test_import_metadata_requires_dataset_identity_and_timezone() -> None:
             source_filename="demo.csv",
             imported_at=datetime(2026, 11, 24),
         )
+
+
+
+def test_sql_integer_signed_32_bit_upper_boundary_is_accepted() -> None:
+    maximum = 2_147_483_647
+    report = parse(
+        make_csv(
+            [
+                base_row(
+                    value="100",
+                    numerator=str(maximum),
+                    denominator=str(maximum),
+                    sample_size=str(maximum),
+                )
+            ]
+        )
+    )
+
+    assert report.ready_to_import is True
+    assert report.records[0].numerator == maximum
+    assert report.records[0].denominator == maximum
+    assert report.records[0].sample_size == maximum
+
+
+@pytest.mark.parametrize("raw", ["2147483648", "9" * 5000])
+def test_sql_integer_overflow_is_a_row_finding_not_an_unhandled_exception(raw: str) -> None:
+    report = parse(make_csv([base_row(denominator=raw)]))
+
+    assert report.ready_to_import is False
+    assert report.errors[0].code == "integer_out_of_range"
+    assert report.errors[0].field_name == "denominator"
+
+
+@pytest.mark.parametrize(
+    ("field_name", "maximum"),
+    [
+        ("evidence_id", 100),
+        ("metric_code", 120),
+        ("metric_label", 250),
+        ("metric_kind", 32),
+        ("geography_level", 32),
+        ("geography_name", 150),
+        ("trade_or_job_role", 200),
+        ("provider_id", 100),
+        ("state", 100),
+        ("district", 100),
+        ("cohort_period", 120),
+        ("observation_period", 120),
+        ("currency", 12),
+        ("unit", 80),
+        ("statistic_type", 32),
+        ("follow_up_period", 120),
+        ("source_publisher", 250),
+        ("source_page_or_table", 200),
+        ("verification_status", 32),
+    ],
+)
+def test_text_fields_cannot_exceed_database_string_columns(
+    field_name: str,
+    maximum: int,
+) -> None:
+    report = parse(make_csv([base_row(**{field_name: "x" * (maximum + 1)})]))
+
+    assert report.ready_to_import is False
+    assert report.errors[0].code == "text_too_long"
+    assert report.errors[0].field_name == field_name
+
+
+def test_text_field_exact_database_limit_is_accepted() -> None:
+    report = parse(make_csv([base_row(evidence_id="x" * 100)]))
+
+    assert report.ready_to_import is True
+    assert len(report.records[0].evidence_id) == 100

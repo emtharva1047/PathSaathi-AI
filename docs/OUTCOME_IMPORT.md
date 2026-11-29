@@ -57,3 +57,20 @@ The bilingual Streamlit review preview is implemented in `app/outcome_import_flo
 The read-only outcome filters and comparison view were implemented in [PR #51](https://github.com/emtharva1047/PathSaathi-AI/pull/51), merged to main on 26 November 2026. The bilingual explorer preserves exact geography, cohort, observation, follow-up and provenance fields; provider queries remain provider-geography-only, and numeric values are shown only when the API's complete verified-value contract permits them. Comparisons disclose scope differences and never pool or average observations.
 
 Next Phase 4 increment: add a bilingual course catalogue search over the existing read-only `GET /api/v1/courses` endpoint (issue [#52](https://github.com/emtharva1047/PathSaathi-AI/issues/52)). Keep qualification provenance and verification status visible; do not infer provider availability, fees, seats, admissions or outcomes. Do not add persistence or a write action without an authenticated data-steward boundary and source-reviewed import contract.
+
+
+## Persistence-compatible field bounds
+
+The canonical preview parser mirrors the bounded text columns in
+`database/models.py`. Fields stored as SQLAlchemy `String(n)` are rejected when their
+trimmed value exceeds the same `n`-character limit; fields stored as `Text` remain
+bounded by the overall 10 MiB upload limit. This prevents a file from passing preview
+validation and then failing solely because a PostgreSQL `VARCHAR(n)` column is narrower.
+
+Rate counts and sample sizes use SQLAlchemy `Integer`, so the parser accepts only the
+signed 32-bit range (-2,147,483,648 through 2,147,483,647). Oversized values, including
+pathologically long digit strings, produce row-level `integer_out_of_range` findings
+rather than leaking Python conversion exceptions. Domain rules still reject negative
+counts and non-positive sample sizes. These checks align the preview contract with the
+current SQLite/PostgreSQL model; they do not add persistence or imply that imported data
+has been source-verified.

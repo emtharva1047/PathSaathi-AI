@@ -69,6 +69,35 @@ _GEOGRAPHY_LEVELS = frozenset({"national", "state", "district", "provider"})
 _STATISTIC_TYPES = frozenset({"mean", "median", "band", "unknown"})
 _IMPORTABLE_STATUSES = frozenset({"needs_review", "stale", "synthetic_demo"})
 
+# OutcomeEvidenceModel uses SQLAlchemy Integer for these counts. Keep the parser's
+# accepted range portable to PostgreSQL INTEGER as well as local SQLite.
+_SQL_INTEGER_MIN = -(2**31)
+_SQL_INTEGER_MAX = (2**31) - 1
+
+# Mirror bounded String columns in database.models. Text columns (definition,
+# source_url and methodology) remain bounded by the overall 10 MiB file limit.
+_TEXT_FIELD_LIMITS = {
+    "evidence_id": 100,
+    "metric_code": 120,
+    "metric_label": 250,
+    "metric_kind": 32,
+    "geography_level": 32,
+    "geography_name": 150,
+    "trade_or_job_role": 200,
+    "provider_id": 100,
+    "state": 100,
+    "district": 100,
+    "cohort_period": 120,
+    "observation_period": 120,
+    "currency": 12,
+    "unit": 80,
+    "statistic_type": 32,
+    "follow_up_period": 120,
+    "source_publisher": 250,
+    "source_page_or_table": 200,
+    "verification_status": 32,
+}
+
 
 @dataclass(frozen=True, slots=True)
 class ImportFinding:
@@ -160,6 +189,18 @@ def _required_text(row: Mapping[str, str], field_name: str) -> str:
     return value
 
 
+def _validate_text_storage_lengths(row: Mapping[str, str]) -> None:
+    """Reject text that would exceed the matching SQLAlchemy String column."""
+    for field_name, maximum in _TEXT_FIELD_LIMITS.items():
+        value = row.get(field_name, "").strip()
+        if len(value) > maximum:
+            raise _RowValidationError(
+                field_name,
+                "text_too_long",
+                f"{field_name} exceeds its {maximum}-character storage limit.",
+            )
+
+
 def _optional_decimal(row: Mapping[str, str], field_name: str) -> Decimal | None:
     raw = _text(row, field_name)
     if raw is None:
@@ -181,12 +222,30 @@ def _optional_integer(row: Mapping[str, str], field_name: str) -> int | None:
     raw = _text(row, field_name)
     if raw is None:
         return None
+    sign = -1 if raw.startswith("-") else 1
     digits = raw[1:] if raw[:1] in {"+", "-"} else raw
     if not digits or not digits.isascii() or not digits.isdigit():
         raise _RowValidationError(
             field_name, "invalid_integer", f"{field_name} must be a whole number."
         )
-    return int(raw, 10)
+
+    # Strip leading zeroes before conversion so a pathological token cannot trigger
+    # Python's integer-string conversion limit or allocate an unbounded integer.
+    significant_digits = digits.lstrip("0") or "0"
+    if len(significant_digits) > 10:
+        raise _RowValidationError(
+            field_name,
+            "integer_out_of_range",
+            f"{field_name} exceeds the signed 32-bit database integer range.",
+        )
+    value = sign * int(significant_digits)
+    if not _SQL_INTEGER_MIN <= value <= _SQL_INTEGER_MAX:
+        raise _RowValidationError(
+            field_name,
+            "integer_out_of_range",
+            f"{field_name} exceeds the signed 32-bit database integer range.",
+        )
+    return value
 
 
 def _optional_date(row: Mapping[str, str], field_name: str) -> date | None:
@@ -215,6 +274,7 @@ def _optional_date(row: Mapping[str, str], field_name: str) -> date | None:
 def _build_record(
     row: Mapping[str, str],
 ) -> tuple[OutcomeEvidenceRecord, bool, tuple[tuple[str, str], ...]]:
+    _validate_text_storage_lengths(row)
     evidence_id = _required_text(row, "evidence_id")
     metric_code = _required_text(row, "metric_code")
     metric_label = _required_text(row, "metric_label")
