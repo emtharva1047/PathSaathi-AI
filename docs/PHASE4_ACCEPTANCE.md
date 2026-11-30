@@ -1,12 +1,12 @@
-# Phase 4 acceptance review — 28 November 2026
+# Phase 4 final acceptance review — 30 November 2026
 
-**Project window:** Day 27 of 60 (2 November–31 December 2026)  
+**Project window:** Day 29 of 60 (2 November–31 December 2026)  
 **Phase window:** Days 23–29 (24–30 November 2026)  
-**Review status:** Provisional implementation review; final phase exit remains scheduled for 30 November.
+**Review status:** Final software implementation-gate review; external SIH data mapping remains blocked.
 
 ## Decision summary
 
-The Phase 4 application components are implemented for the source material currently available. The authorised SIH26241 placement/earnings dataset and its data dictionary have not been supplied, so an organiser-specific mapping and real-data import cannot be accepted or claimed. This is an external dependency tracked in [issue #5](https://github.com/emtharva1047/PathSaathi-AI/issues/5), not permission to invent a schema or fabricate outcomes.
+The Phase 4 software implementation gate is accepted as of 30 November for the canonical CSV validation/preview, bilingual outcome explorer, read-only course catalogue explorer and cross-layer English/Marathi regression described below. The authorised SIH26241 placement/earnings dataset, data dictionary and licence have not been supplied, so organiser-specific mapping and real-data import are explicitly excluded from this acceptance. This remains an external dependency tracked in [issue #5](https://github.com/emtharva1047/PathSaathi-AI/issues/5); it is not permission to invent a schema or fabricate outcomes.
 
 The fixed 60-day schedule is unchanged. The application can proceed to Phase 5 on 1 December while issue #5 remains open; if the authorised dataset arrives later, its versioned mapping must be implemented and validated without substituting synthetic data or silently changing metric meaning.
 
@@ -50,9 +50,11 @@ This is an in-process integration test, not a deployed-network test, source audi
 
 Before the scheduled Day 29 review on 30 November:
 
-- [x] The cross-layer English/Marathi integration test passes in GitHub Actions run [#217](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/46104298781): compileall, Ruff, 312 Pytest tests and the live Streamlit/FastAPI smoke check passed (one existing Starlette/httpx deprecation warning).
-- [ ] README and ROADMAP identify the SIH dataset mapping as blocked by issue #5, not complete.
-- [ ] The final Phase 4 status distinguishes implemented software from unavailable external data.
-- [ ] No unverified or synthetic numeric outcome is exposed.
+- [x] The cross-layer English/Marathi integration test passed in PR validation run [#217](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/46104298781), which recorded 312 passing tests.
+- [x] The merged main-head workflow [#219](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/46104592438) on commit `02829757f089a98b03b1a64d57f838c9e357eae3` completed successfully; compileall, Ruff, Pytest and the live Streamlit/FastAPI smoke-check steps all passed.
+- [x] README and ROADMAP identify organiser-specific SIH mapping as blocked by issue #5, not complete.
+- [x] The final Phase 4 status distinguishes implemented software from unavailable external data.
+- [x] Cross-layer regression asserts that synthetic outcome values and count metadata withheld by the API do not reappear in the English/Marathi UI.
+- [x] The fixed 60-day schedule is preserved; Phase 5 starts on 1 December.
 
-If issue #5 remains blocked, close the Phase 4 implementation gate only for the capabilities listed above, retain issue #5 as an external dependency, and begin Phase 5 on 1 December as scheduled. Do not extend the project or claim that SIH data ingestion has been completed.
+The Phase 4 software implementation gate is accepted for the documented capabilities only. Retain issue #5 as an external dependency and do not claim that SIH data ingestion has been completed. Human language/accessibility validation remains open in issue #14. Do not extend the project or change the 31 December deadline.
