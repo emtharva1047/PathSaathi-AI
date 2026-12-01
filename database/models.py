@@ -1,10 +1,10 @@
 """SQLAlchemy persistence models for sourced course and outcome records."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, Date, Float, Index, Integer, JSON, Numeric, String, Text
+from sqlalchemy import (CheckConstraint, Date, DateTime, Float, ForeignKey, ForeignKeyConstraint, Index, Integer, JSON, Numeric, String, Text, UniqueConstraint)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from core.domain import CourseRecord, OutcomeEvidenceRecord
@@ -249,3 +249,91 @@ class OutcomeEvidenceModel(Base):
             last_verified_at=self.last_verified_at,
             verification_status=self.verification_status,  # type: ignore[arg-type]
         )
+
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
+class FamilySessionModel(Base):
+    """Opaque joint learner-parent session; no identity fields are stored."""
+
+    __tablename__ = "family_sessions"
+    __table_args__ = (CheckConstraint("status IN ('active', 'completed', 'withdrawn')", name="family_session_status"),)
+
+    session_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now, onupdate=_utc_now)
+
+
+class FamilyParticipantModel(Base):
+    """One learner or parent slot with a participant-specific locale."""
+
+    __tablename__ = "family_participants"
+    __table_args__ = (
+        CheckConstraint("role IN ('learner', 'parent')", name="family_participant_role"),
+        CheckConstraint("locale IN ('en', 'mr')", name="family_participant_locale"),
+        UniqueConstraint("session_id", "role", name="family_participant_role_per_session"),
+        UniqueConstraint("participant_id", "session_id", name="family_participant_session_pair"),
+    )
+
+    participant_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("family_sessions.session_id", ondelete="CASCADE"), nullable=False)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    locale: Mapped[str] = mapped_column(String(5), nullable=False, default="en")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
+
+
+class FamilyConsentRecordModel(Base):
+    """Append-only, versioned consent decision for one role and purpose."""
+
+    __tablename__ = "family_consent_records"
+    __table_args__ = (
+        CheckConstraint("purpose IN ('session_persistence', 'counsellor_contact', 'optional_analytics')", name="family_consent_purpose"),
+        CheckConstraint("decision IN ('granted', 'declined', 'withdrawn')", name="family_consent_decision"),
+        ForeignKeyConstraint(
+            ["participant_id", "session_id"],
+            ["family_participants.participant_id", "family_participants.session_id"],
+            ondelete="CASCADE",
+            name="family_consent_participant_session",
+        ),
+        Index("ix_family_consent_latest", "session_id", "participant_id", "purpose", "consent_id"),
+    )
+
+    consent_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    session_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    participant_id: Mapped[str] = mapped_column(String(36), nullable=False)
+    purpose: Mapped[str] = mapped_column(String(32), nullable=False)
+    decision: Mapped[str] = mapped_column(String(16), nullable=False)
+    policy_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
+
+
+class FamilyResponseModel(Base):
+    """Fixed-prompt option IDs attributed to a participant role; no free text."""
+
+    __tablename__ = "family_responses"
+    __table_args__ = (
+        CheckConstraint("role IN ('learner', 'parent', 'shared')", name="family_response_role"),
+        CheckConstraint("status IN ('answered', 'empty', 'skipped')", name="family_response_status"),
+        CheckConstraint("revision_count >= 0", name="family_response_revision_count"),
+        CheckConstraint("(role = 'shared' AND participant_id IS NULL) OR (role IN ('learner', 'parent') AND participant_id IS NOT NULL)", name="family_response_participant_role"),
+        ForeignKeyConstraint(
+            ["participant_id", "session_id"],
+            ["family_participants.participant_id", "family_participants.session_id"],
+            ondelete="CASCADE",
+            name="family_response_participant_session",
+        ),
+        UniqueConstraint("session_id", "prompt_id", name="family_response_prompt_per_session"),
+    )
+
+    response_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("family_sessions.session_id", ondelete="CASCADE"), nullable=False)
+    participant_id: Mapped[str | None] = mapped_column(String(36))
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    prompt_id: Mapped[str] = mapped_column(String(80), nullable=False)
+    category: Mapped[str] = mapped_column(String(40), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    selected_values: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    revision_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now, onupdate=_utc_now)

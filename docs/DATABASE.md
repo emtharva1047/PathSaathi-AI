@@ -53,6 +53,19 @@ and deployment are reserved for Phase 8.
 Automated database tests use sqlite+pysqlite:///:memory: with an isolated SQLAlchemy
 engine and session factory. They do not read or write a developer's local database file.
 
+## Phase 5 family-session persistence
+
+The Phase 5 foundation adds SQLAlchemy tables for family sessions, role-separated learner/parent
+participants, append-only purpose-specific consent decisions and fixed-prompt responses. Session
+creation requires explicit versioned session-persistence consent from both participants; optional
+counsellor-contact and analytics consent remain separate. Withdrawing persistence consent closes
+the session and blocks further answer writes. Composite foreign keys enforce that responses and
+consent records refer to a participant in the same session. SQLite connections enable foreign-key
+enforcement for local tests. See [Phase 5 family-session design](PHASE5_FAMILY_SESSIONS.md).
+
+This is a persistence/domain foundation only: the API/UI save flow, counsellor queue, identity
+authorisation, deletion tooling and production retention controls remain incomplete.
+
 ## Runtime settings validation
 
 The core settings object validates environment-backed values before the application serves
