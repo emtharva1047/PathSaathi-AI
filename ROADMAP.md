@@ -177,13 +177,13 @@ See [PHASE4_ACCEPTANCE.md](docs/PHASE4_ACCEPTANCE.md). The Day 27 cross-layer re
 - [ ] Connect the Streamlit family conversation to explicit consent, save/reload and withdrawal states.
 - [ ] Add a truthful counsellor callback request queue; no live partner integration is available.
 
-See [Phase 5 design](docs/PHASE5_FAMILY_SESSIONS.md). This is the persistence/domain layer only; CI evidence is recorded after pull request validation.
+See [Phase 5 design](docs/PHASE5_FAMILY_SESSIONS.md). PR #57 validation run [#223](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/46571934199) passed compileall, Ruff, 320 Pytest tests and the live FastAPI/Streamlit smoke check (one existing Starlette/httpx deprecation warning). Initial run #222 exposed a consent/participant insert-order defect; the repository now flushes the session and participant rows before the append-only consent ledger, and the corrected run passed.
 
 ## Progress log
 
 | Date | Increment | Evidence |
 |---|---|---|
-| 2026-12-01 | Started Phase 5 with consent-gated SQLAlchemy family-session, role-separated participant, append-only consent and fixed-prompt response persistence; added isolated SQLite integrity tests and documented remaining API/UI/callback work | PR validation pending; no real learner/family data or identity/contact fields are stored. |
+| 2026-12-01 | Started Phase 5 with consent-gated SQLAlchemy family-session, role-separated participant, append-only consent and fixed-prompt response persistence; added isolated SQLite integrity tests and documented remaining API/UI/callback work | PR #57 run #223: compileall, Ruff, 320 Pytest tests and live FastAPI/Streamlit smoke check passed (one existing Starlette/httpx deprecation warning); no real learner/family data or identity/contact fields are stored. |
 | 2026-11-02 | Project window began; Phase 1 documentation baseline carried forward and verified | Existing SRS, architecture, mapping, data contract and risk documents |
 | 2026-11-02 | Bilingual Streamlit shell and API health fallback | GitHub Actions run 41380633847: compileall, Ruff and 13 tests passed |
 | 2026-11-02 | Typed domain records and in-memory repository contracts | 19 focused repository tests reported passing locally; CI for this increment pending |
