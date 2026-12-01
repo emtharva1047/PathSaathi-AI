@@ -169,7 +169,9 @@ class SqlAlchemyFamilySessionRepository:
             for item in consent_map.values()
         ]
         self._session.add(header)
+        self._session.flush()
         self._session.add_all(participant_rows.values())
+        self._session.flush()
         self._session.add_all(consent_rows)
         self._session.flush()
         return resolved_id
