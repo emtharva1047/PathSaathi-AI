@@ -1,7 +1,7 @@
 """SQLAlchemy adapters implementing the storage-independent repository contracts."""
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -117,6 +117,7 @@ class SqlAlchemyFamilySessionRepository:
         participants: Iterable[FamilyParticipantInput],
         consents: Iterable[FamilyConsentInput],
         session_id: str | None = None,
+        access_token_hashes: Mapping[str, str] | None = None,
     ) -> str:
         """Create only after both participants grant session persistence."""
         by_role: dict[str, FamilyParticipantInput] = {}
@@ -147,6 +148,15 @@ class SqlAlchemyFamilySessionRepository:
         ):
             raise FamilySessionValidationError("Both learner and parent must explicitly grant session persistence.")
 
+        if access_token_hashes is not None:
+            if set(access_token_hashes) != set(self._ROLES):
+                raise FamilySessionValidationError("Provide one access-token hash for each participant.")
+            if any(
+                len(value) != 64 or any(character not in "0123456789abcdef" for character in value)
+                for value in access_token_hashes.values()
+            ):
+                raise FamilySessionValidationError("Participant access-token hashes must be SHA-256 hex digests.")
+
         resolved_id = (session_id or str(uuid4())).strip()
         if not resolved_id or len(resolved_id) > 36:
             raise FamilySessionValidationError("Session ID must contain 1 to 36 characters.")
@@ -155,6 +165,7 @@ class SqlAlchemyFamilySessionRepository:
             role: FamilyParticipantModel(
                 participant_id=str(uuid4()), session_id=resolved_id, role=role,
                 locale=participant.locale,
+                access_token_hash=(access_token_hashes or {}).get(role),
             )
             for role, participant in by_role.items()
         }
@@ -178,6 +189,21 @@ class SqlAlchemyFamilySessionRepository:
 
     def get_session(self, session_id: str) -> FamilySessionModel | None:
         return self._session.get(FamilySessionModel, session_id)
+
+    def get_participant_by_token_hash(self, token_hash: str) -> FamilyParticipantModel | None:
+        """Resolve a role-scoped bearer token using its one-way database hash."""
+        statement = select(FamilyParticipantModel).where(
+            FamilyParticipantModel.access_token_hash == token_hash
+        )
+        return self._session.scalar(statement)
+
+    def get_response(self, session_id: str, prompt_id: str) -> FamilyResponseModel | None:
+        """Fetch one response so the service can assign revision counts server-side."""
+        statement = select(FamilyResponseModel).where(
+            FamilyResponseModel.session_id == session_id,
+            FamilyResponseModel.prompt_id == prompt_id,
+        )
+        return self._session.scalar(statement)
 
     def list_participants(self, session_id: str) -> tuple[FamilyParticipantModel, ...]:
         statement = select(FamilyParticipantModel).where(
