@@ -281,6 +281,7 @@ class FamilyParticipantModel(Base):
     session_id: Mapped[str] = mapped_column(ForeignKey("family_sessions.session_id", ondelete="CASCADE"), nullable=False)
     role: Mapped[str] = mapped_column(String(16), nullable=False)
     locale: Mapped[str] = mapped_column(String(5), nullable=False, default="en")
+    access_token_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
 
