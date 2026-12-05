@@ -256,3 +256,15 @@ See [Phase 5 design](docs/PHASE5_FAMILY_SESSIONS.md). PR #57 validation run [#22
 The API is a local prototype capability boundary, not real-world identity verification. The bootstrap endpoint returns both role tokens to the creator for a local demo; do not use real learner/family data or expose it publicly. Production requires secure participant enrolment/token delivery, expiry/rotation/revocation, TLS, rate limiting, retention/deletion controls and legal/privacy review.
 
 The official SIH outcome dataset remains an independent external dependency in issue #5. Human Marathi and target-user/device accessibility validation remains open in issue #14. The fixed 31 December 2026 deadline is unchanged.
+
+## Phase 5 progress — 5 December 2026 (Day 34/60)
+
+- [x] Add a dependency-free client for the consent-aware family-session API with strict HTTP(S) base-URL validation, positive timeout validation, explicit participant capability arguments, and bounded locale/policy/consent/response-state validation.
+- [x] Keep bearer capabilities out of persistent client configuration and request logs; callers must supply the owning participant token for each protected operation.
+- [x] Fail closed on transport/HTTP/invalid-JSON errors with safe user-facing messages that do not expose response bodies or network diagnostics.
+- [x] Add contract tests for dual-participant consent creation, role-token headers, skipped response preservation, consent withdrawal, malformed URLs/tokens, API outages and safe HTTP errors.
+- [ ] Validate this increment through PR #59 GitHub Actions before merge. No local test execution is claimed.
+- [ ] Streamlit consent, private token handoff, save/reload and withdrawal UI remains outstanding; this PR provides only the transport client.
+- [ ] Callback queue, retention/deletion controls, production identity/access controls and human Marathi/device validation remain outstanding.
+
+PR [#59](https://github.com/emtharva1047/PathSaathi-AI/pull/59) contains the client and tests. The owner-approved 60-day window and 31 December 2026 deadline are unchanged.
