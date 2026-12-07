@@ -1,7 +1,7 @@
 # Phase 5 — Family Session Persistence, Consent and API
 
 **Implementation window:** Days 30–36, 1–7 December 2026  
-**Day 31 status (2 December):** consent-gated persistence and the first role-scoped API are implemented. Streamlit integration and the callback request queue remain outstanding.
+**Day 36 status (7 December):** consent-gated persistence, role-scoped API endpoints and a dependency-free API client are merged and validated. Streamlit integration and the callback request queue remain outstanding.
 
 ## Data boundary
 
@@ -54,3 +54,15 @@ The API commits a create, response or consent change as one request transaction 
 - Validate English/Marathi copy with a fluent reviewer and test keyboard, screen-reader, contrast and mobile behaviour with representative users/devices.
 
 The repository leaves commit/rollback to the request service boundary. Tests use synthetic data and isolated SQLite. Production use with minors/family data requires appropriate consent, retention and legal/privacy review. Marathi copy remains draft pending human review.
+
+
+## Validation update — 7 December 2026 (Day 36/60)
+
+- [x] Merge the dependency-free family-session API client in [PR #59](https://github.com/emtharva1047/PathSaathi-AI/pull/59), commit [919faf5](https://github.com/emtharva1047/PathSaathi-AI/commit/919faf5662a4f0bfb6e91147c299ad6ec35fd2e9).
+- [x] Verify PR Actions run [#230](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/47471944641): compileall, Ruff, 340 Pytest tests and live Streamlit/FastAPI smoke check passed; two dependency deprecation warnings were reported.
+- [x] Verify merged-main Actions run [#231](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/47604441363): compileall, Ruff, 340 Pytest tests and live Streamlit/FastAPI smoke check passed.
+- [ ] Streamlit consent, separate private token handoff, save/reload and withdrawal workflow.
+- [ ] Truthful counsellor callback/follow-up queue; no partner delivery is connected.
+- [ ] Retention/deletion controls and production authentication/access safeguards.
+
+The API client is transport infrastructure only. It does not constitute a completed Streamlit integration or a live counsellor connection. Keep synthetic data only; the prototype tokens are not identity verification. The 31 December 2026 deadline remains fixed.
