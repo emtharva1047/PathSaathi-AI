@@ -17,8 +17,8 @@ Day 1 is 2 November 2026. Day 60 is 31 December 2026.
 | 2. Foundation | 6–12 | 7–13 Nov | Streamlit/FastAPI skeleton, config/logging, SQLAlchemy models, local SQLite, PostgreSQL-ready URL, API health, locale scaffold, read-only catalogue/evidence API, validation and CI | App/API start, explicit schema creation, request-scoped SQLite repositories, safe evidence responses and CI green | Complete (13 Nov) |
 | 3. Counselling/profile/pathway | 13–22 | 14–23 Nov | Learner and parent context, guided bilingual prompts, advisory shortlisting, eligibility and source-backed explainers | Deterministic recommendations, eligible/ineligible/unknown outcomes, explainable tests | Complete (23 Nov) |
 | 4. Course/outcome explorer | 23–29 | 24–30 Nov | Canonical CSV validation/preview, source-linked qualifications/outcomes, filters and comparisons; organiser mapping only after authorised SIH files arrive | Provenance-aware preview, accurate comparison semantics and explicit external-data boundary | Complete — software gate (30 Nov); SIH mapping blocked by #5 |
-| 5. Family counselling/escalation | 30–36 | 1–7 Dec | Shared sessions, distinct learner/parent roles and preferences, consent and callback request workflow | Role separation, consent tests, honest escalation queue | In progress — Day 36; API client merged, Streamlit workflow and callback queue outstanding |
-| 6. AI and reporting | 37–41 | 8–12 Dec | Retrieval-grounded bilingual Q&A, safe prompts, source display and PDF report | Evidence-backed responses with source/caveat display; report export | Not started |
+| 5. Family counselling/escalation | 30–36 | 1–7 Dec | Shared sessions, distinct learner/parent roles and preferences, consent and callback request workflow | Role separation, consent tests, honest escalation queue | Incomplete carryover — Streamlit consent workflow, callback queue and retention controls remain open in #56 |
+| 6. AI and reporting | 37–41 | 8–12 Dec | Retrieval-grounded bilingual Q&A, safe prompts, source display and PDF report | Evidence-backed responses with source/caveat display; report export | In progress — Day 37 design contract recorded; implementation not yet claimed |
 | 7. Admin analytics, quality and privacy | 42–47 | 13–18 Dec | Aggregate dashboard, optional self-reported concern shifts, small-cohort suppression, security, data-quality and usability review | Privacy-safe analytics, QA and usability evidence | Not started |
 | 8. Portfolio release | 48–60 | 19–31 Dec | Production database configuration, deployment, CI, docs, screenshots, diagrams, demo script, resume summary, limitations and end-to-end validation | Deployed API/UI, verified persistence, E2E smoke tests and portfolio evidence | Not started |
 
@@ -271,3 +271,17 @@ PR [#59](https://github.com/emtharva1047/PathSaathi-AI/pull/59) contains the cli
 
 
 | 2026-12-07 | Verified the consent-aware family-session API client from PR #59 after merge. Main-head Actions run [#231](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/47604441363) completed successfully for commit [919faf5](https://github.com/emtharva1047/PathSaathi-AI/commit/919faf5662a4f0bfb6e91147c299ad6ec35fd2e9): compileall, Ruff, 340 Pytest tests and the live Streamlit/FastAPI smoke check passed. The PR validation run [#230](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/47471944641) also passed; two dependency deprecation warnings were reported. Phase 5 remains in progress: Streamlit consent/token handoff/save/reload/withdrawal UI and the truthful callback queue are not implemented yet. Issue #56 remains open. |
+
+
+## Phase 6 progress — 8 December 2026 (Day 37/60)
+
+- [x] Define the retrieval, provenance, typed answer-envelope, deterministic fallback, prompt-safety, privacy and PDF-report contracts in [PHASE6_AI_REPORTING.md](docs/PHASE6_AI_REPORTING.md).
+- [x] Explicitly preserve exact provider/geography/cohort scope, unknowns, metric definitions and source caveats; synthetic, stale and unverified evidence cannot support factual outcome claims.
+- [x] Record test expectations for provider failure, prompt injection, English/Marathi handling, secret minimisation and PDF validity; no paid-provider test calls are permitted.
+- [ ] Implement repository-backed retrieval and deterministic answer service.
+- [ ] Add optional LLM provider adapter with no-tool policy and safe fallback.
+- [ ] Generate a privacy-minimised PDF report with citations and caveats.
+
+**Carryover:** Phase 5 exit criteria were not fully met by Day 36. Issue #56 remains open for Streamlit consent/token handoff/save/reload/withdrawal, the truthful counsellor callback queue and retention/deletion controls. This carryover does not change the fixed 60-day deadline; Phase 6 work proceeds without marking Phase 5 complete.
+
+| 2026-12-08 | Started Phase 6 with a technical safety/acceptance contract for retrieval-grounded bilingual answers and PDF reporting. No LLM provider, PDF generator or end-user feature is claimed as implemented in this documentation increment. Phase 5 carryover remains tracked in issue #56. |
