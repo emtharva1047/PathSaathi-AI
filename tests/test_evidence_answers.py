@@ -13,6 +13,7 @@ def verified_record(**overrides: object) -> dict[str, object]:
         "value_status": "verified",
         "displayable": True,
         "source_verified": True,
+        "verification_status": "verified",
         "value": 42.5,
         "unit": "%",
         "currency": None,
