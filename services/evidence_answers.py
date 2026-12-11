@@ -69,6 +69,7 @@ def build_outcome_answer(
             record.get("value_status") != "verified"
             or record.get("displayable") is not True
             or record.get("source_verified") is not True
+            or record.get("verification_status") != "verified"
         ):
             continue
 
