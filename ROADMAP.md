@@ -285,3 +285,16 @@ PR [#59](https://github.com/emtharva1047/PathSaathi-AI/pull/59) contains the cli
 **Carryover:** Phase 5 exit criteria were not fully met by Day 36. Issue #56 remains open for Streamlit consent/token handoff/save/reload/withdrawal, the truthful counsellor callback queue and retention/deletion controls. This carryover does not change the fixed 60-day deadline; Phase 6 work proceeds without marking Phase 5 complete.
 
 | 2026-12-08 | Started Phase 6 with a technical safety/acceptance contract for retrieval-grounded bilingual answers and PDF reporting. No LLM provider, PDF generator or end-user feature is claimed as implemented in this documentation increment. Phase 5 carryover remains tracked in issue #56. |
+
+
+## Phase 6 progress — 9 December 2026 (Day 38/60)
+
+- [x] Add a dependency-free deterministic answer envelope for API-shaped outcome records.
+- [x] Require the API's verified/displayable/source-verified gates again before rendering any numeric value; reject unsafe source URLs and incomplete citation metadata.
+- [x] Preserve geography, cohort, observation period, follow-up, denominator, sample size and metric definition in the answer/caveat output.
+- [x] Return an explicit bilingual insufficient-evidence state when records are empty, unknown, withheld or unsafe; unsupported locales fail rather than silently falling back.
+- [x] Add synthetic unit tests for verified values, withheld/synthetic/unverified records, unsafe URLs, missing provenance, unknowns, Marathi output and boolean-as-number rejection.
+- [ ] Verify compilation, Ruff, Pytest and live smoke check in GitHub Actions for this branch before merge.
+- [ ] Repository-backed retrieval orchestration, optional no-tools LLM adapter and PDF byte generation remain outstanding.
+
+This increment is a deterministic formatter over already scoped API records; it does not yet perform database retrieval, call an LLM, generate a PDF or claim SIH outcomes. The fixed 31 December 2026 deadline is unchanged.
