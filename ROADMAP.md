@@ -285,3 +285,16 @@ PR [#59](https://github.com/emtharva1047/PathSaathi-AI/pull/59) contains the cli
 **Carryover:** Phase 5 exit criteria were not fully met by Day 36. Issue #56 remains open for Streamlit consent/token handoff/save/reload/withdrawal, the truthful counsellor callback queue and retention/deletion controls. This carryover does not change the fixed 60-day deadline; Phase 6 work proceeds without marking Phase 5 complete.
 
 | 2026-12-08 | Started Phase 6 with a technical safety/acceptance contract for retrieval-grounded bilingual answers and PDF reporting. No LLM provider, PDF generator or end-user feature is claimed as implemented in this documentation increment. Phase 5 carryover remains tracked in issue #56. |
+
+
+## Phase 6 progress — 12 December 2026 (Day 41/60)
+
+- [x] Add a repository-backed deterministic guidance service that retrieves only verified, displayable outcome values and verified qualification records.
+- [x] Preserve exact trade, geography, provider and cohort filters; provider requests require provider-level geography and never fall back to state aggregates.
+- [x] Return an explicit insufficient-evidence state when no compatible verified source exists; unknown, synthetic and stale records cannot become factual claims.
+- [x] Attach stable evidence IDs, publisher, source URL, verification date, geography, cohort and observation-period metadata to citations.
+- [x] Add English/Marathi deterministic response copy and explicit draft-translation caveat; no model/provider/network dependency is introduced.
+- [ ] Validate the increment with GitHub Actions before merge; no local test execution is claimed.
+- [ ] Optional LLM adapter, privacy-minimised PDF generation and Streamlit guidance/report UI remain outstanding.
+
+Phase 5 carryover remains open in issue #56. The owner-approved 60-day deadline remains 31 December 2026.
