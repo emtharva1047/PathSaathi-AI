@@ -90,3 +90,9 @@ CI must run compileall, Ruff, Pytest and the existing live FastAPI/Streamlit smo
 - No live counsellor service, psychometric assessment, automated admission decision, public production deployment or real learner/family data.
 
 The owner-approved window remains exactly 2 November–31 December 2026 (60 calendar days).
+
+## Implementation progress — 12 December 2026 (Day 41/60)
+
+A first deterministic service increment is proposed in `services/evidence_guidance.py`. It consumes the existing course/outcome repository protocols, applies exact scope filters, accepts only verified and displayable outcome values or verified qualification records, and returns a typed answer with exact citations and limitations. Provider-specific retrieval cannot fall back to state-level records. Empty retrieval is an explicit insufficient-evidence response in the selected locale.
+
+Regression tests cover verified denominators/cohorts, provider isolation, synthetic/stale/unknown withholding, qualification-only answers and explicit locale validation. The service has no LLM, network, session, or persistence side effects. It is not yet a complete RAG implementation: semantic chunk indexing, an optional model adapter, PDF export and Streamlit integration remain outstanding. Marathi text remains draft pending fluent review.
