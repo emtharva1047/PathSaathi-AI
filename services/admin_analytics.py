@@ -83,7 +83,11 @@ def build_admin_analytics(
     shifts use only sessions with both explicit before/after self-reports for the
     same category. Small groups are omitted to reduce disclosure risk.
     """
-    if isinstance(minimum_group_size, bool) or minimum_group_size < 2:
+    if (
+        isinstance(minimum_group_size, bool)
+        or not isinstance(minimum_group_size, int)
+        or minimum_group_size < 2
+    ):
         raise ValueError("minimum_group_size must be an integer of at least 2.")
 
     records = [record for record in engagement_records if record.analytics_consent]
@@ -117,15 +121,21 @@ def build_admin_analytics(
             )
         )
 
+    allowed_session_keys = set(session_keys)
     check_ins = [
-        item for item in concern_check_ins
-        if item.analytics_consent and item.session_key in set(session_keys)
+        item
+        for item in concern_check_ins
+        if item.analytics_consent and item.session_key in allowed_session_keys
     ]
     for item in check_ins:
         if item.stage not in {"before", "after"}:
             raise ValueError("stage must be before or after.")
-        if not 1 <= item.rating <= 5:
-            raise ValueError("self-reported rating must be between 1 and 5.")
+        if (
+            isinstance(item.rating, bool)
+            or not isinstance(item.rating, int)
+            or not 1 <= item.rating <= 5
+        ):
+            raise ValueError("self-reported rating must be an integer between 1 and 5.")
         if not item.category.strip():
             raise ValueError("category cannot be empty.")
 
