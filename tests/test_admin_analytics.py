@@ -59,7 +59,9 @@ def test_concern_shift_requires_paired_explicit_self_reports() -> None:
     check_ins.append(ConcernCheckIn("synthetic-0", "income", "before", 3, True))
     result = build_admin_analytics(records, check_ins, minimum_group_size=5)
 
-    assert result.concerns == ()
+    assert len(result.concerns) == 1
+    assert result.concerns[0].category == "safety"
+    assert result.concerns[0].responses == 12
     assert result.concern_shifts[0].category == "safety"
     assert result.concern_shifts[0].paired_sessions == 6
     assert result.concern_shifts[0].mean_change == -2.0
