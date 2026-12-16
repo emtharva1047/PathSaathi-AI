@@ -292,7 +292,7 @@ PR [#59](https://github.com/emtharva1047/PathSaathi-AI/pull/59) contains the cli
 - [x] Add a pure, consent-aware admin aggregation service for engagement, joint participation, concern categories and paired before/after self-reports.
 - [x] Suppress every dimension/category/paired-shift group below the configurable minimum size; return aggregate records only, never session keys or participant rows.
 - [x] Reject duplicate session events, duplicate same-stage self-reports and invalid rating ranges; include no text analysis or covert emotion inference.
-- [ ] Validate compileall, Ruff, Pytest and the live-stack smoke check through GitHub Actions before merge.
+- [x] Validate compileall, Ruff, Pytest and the live-stack smoke check through GitHub Actions before merge (PR #66 run #245 and merged-main run #246 passed).
 - [ ] Integrate the service with an authorised admin view and verify access control; this increment does not expose a dashboard or claim production authorisation.
 
 The implementation uses synthetic test fixtures only. Small-cohort suppression is a minimum-cell safeguard, not a complete formal disclosure-control guarantee; production analytics still require complementary suppression, role-based access review and privacy/legal review. The exact 60-day deadline remains 31 December 2026.
@@ -304,8 +304,11 @@ The implementation uses synthetic test fixtures only. Small-cohort suppression i
 - [x] Apply exact metric, geography, trade/job-role, provider, state/district, cohort and observation-period filters; independently re-check returned records so a permissive adapter cannot broaden scope.
 - [x] Exclude synthetic, stale, unverified, provenance-incomplete and unknown-valued records from numeric factual evidence.
 - [x] Bound retrieval to 1–20 records and a configured freshness window; return an explicit insufficient-evidence state rather than widening geography or inventing a fallback.
-- [ ] Validate the increment through GitHub Actions (compileall, Ruff, Pytest and live-stack smoke check) before merge.
+- [x] Validate the increment through GitHub Actions (compileall, Ruff, Pytest and live-stack smoke check) before merge (PR #67 run #247 passed).
 - [ ] Add deterministic bilingual answer envelopes, then a no-tool optional LLM adapter and safe provider-failure fallback.
 - [ ] Add privacy-minimised PDF byte generation and validity tests.
 
 The retrieval service returns each source record independently; it does not pool unlike cohorts, denominators, periods, metric types or earnings units. Tests use synthetic fixtures only. The authorised SIH dataset remains unavailable (#5), and Phase 5 UI/escalation carryover remains open (#56). The fixed 31 December 2026 deadline is unchanged.
+
+
+| 2026-12-16 | Merged PR [#67](https://github.com/emtharva1047/PathSaathi-AI/pull/67) as [6e5ecde](https://github.com/emtharva1047/PathSaathi-AI/commit/6e5ecdebd7dd0ec8037cf159fbc78731dfa1f84e). Its GitHub Actions run [#247](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/49451862356) passed compilation, Ruff, Pytest and the live FastAPI/Streamlit smoke check. The merged-main push run [#248](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/49709325865) was still in progress when this note was prepared; do not treat the new main head as green until that run completes. The PR adds exact-scope, freshness- and provenance-gated deterministic retrieval with explicit insufficient-evidence behaviour. No real SIH outcome dataset or LLM integration is claimed. |
