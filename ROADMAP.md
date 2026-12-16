@@ -296,3 +296,16 @@ PR [#59](https://github.com/emtharva1047/PathSaathi-AI/pull/59) contains the cli
 - [ ] Integrate the service with an authorised admin view and verify access control; this increment does not expose a dashboard or claim production authorisation.
 
 The implementation uses synthetic test fixtures only. Small-cohort suppression is a minimum-cell safeguard, not a complete formal disclosure-control guarantee; production analytics still require complementary suppression, role-based access review and privacy/legal review. The exact 60-day deadline remains 31 December 2026.
+
+
+## Phase 6 implementation — 15 December 2026 (Day 44/60)
+
+- [x] Add a provider-independent deterministic retrieval service over the existing outcome repository contract.
+- [x] Apply exact metric, geography, trade/job-role, provider, state/district, cohort and observation-period filters; independently re-check returned records so a permissive adapter cannot broaden scope.
+- [x] Exclude synthetic, stale, unverified, provenance-incomplete and unknown-valued records from numeric factual evidence.
+- [x] Bound retrieval to 1–20 records and a configured freshness window; return an explicit insufficient-evidence state rather than widening geography or inventing a fallback.
+- [ ] Validate the increment through GitHub Actions (compileall, Ruff, Pytest and live-stack smoke check) before merge.
+- [ ] Add deterministic bilingual answer envelopes, then a no-tool optional LLM adapter and safe provider-failure fallback.
+- [ ] Add privacy-minimised PDF byte generation and validity tests.
+
+The retrieval service returns each source record independently; it does not pool unlike cohorts, denominators, periods, metric types or earnings units. Tests use synthetic fixtures only. The authorised SIH dataset remains unavailable (#5), and Phase 5 UI/escalation carryover remains open (#56). The fixed 31 December 2026 deadline is unchanged.
