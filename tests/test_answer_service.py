@@ -37,7 +37,8 @@ def _record(**overrides):
 
 
 def _result(record=None, status="evidence_found"):
-    evidence = (RetrievedEvidence(record or _record(), "ev-1"),) if record else ()
+    selected_record = _record() if record is None else record
+    evidence = (RetrievedEvidence(selected_record, "ev-1"),)
     return RetrievalResult(status, evidence, date(2026, 12, 17), ())
 
 
@@ -75,8 +76,12 @@ def test_insufficient_evidence_never_invents_a_value():
 
 
 def test_incomplete_provenance_fails_closed():
-    record = _record(source_publisher=None, source_url=None, last_verified_at=None,
-                     verification_status="needs_review")
+    record = _record(
+        source_publisher=None,
+        source_url=None,
+        last_verified_at=None,
+        verification_status="needs_review",
+    )
     answer = build_deterministic_answer(_result(record))
 
     assert answer.status == "insufficient_evidence"
@@ -84,9 +89,15 @@ def test_incomplete_provenance_fails_closed():
 
 
 def test_unknown_numeric_value_cannot_become_a_claim():
-    record = _record(value=None, numerator=None, denominator=None,
-                     verification_status="needs_review", source_publisher=None,
-                     source_url=None, last_verified_at=None)
+    record = _record(
+        value=None,
+        numerator=None,
+        denominator=None,
+        verification_status="needs_review",
+        source_publisher=None,
+        source_url=None,
+        last_verified_at=None,
+    )
     answer = build_deterministic_answer(_result(record))
 
     assert answer.status == "insufficient_evidence"
