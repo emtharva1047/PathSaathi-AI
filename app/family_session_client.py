@@ -6,10 +6,20 @@ in the owning participant's private Streamlit session state and never log them.
 from __future__ import annotations
 
 import json
+import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from typing import Any
+
+
+_SAFE_IDENTIFIER = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+
+
+def _validate_identifier(value: str, label: str) -> None:
+    """Reject path separators and URL metacharacters in API path identifiers."""
+    if not isinstance(value, str) or _SAFE_IDENTIFIER.fullmatch(value) is None:
+        raise ValueError(f"Invalid {label}.")
 
 
 class FamilySessionApiError(RuntimeError):
@@ -115,12 +125,15 @@ class FamilySessionApiClient:
         )
 
     def read(self, session_id: str, *, token: str) -> dict[str, Any]:
+        _validate_identifier(session_id, "session identifier")
         return self._request("GET", f"/api/v1/family-sessions/{session_id}", token=token)
 
     def save_response(
         self, session_id: str, prompt_id: str, *, token: str,
         status: str, selected_values: list[str],
     ) -> dict[str, Any]:
+        _validate_identifier(session_id, "session identifier")
+        _validate_identifier(prompt_id, "prompt identifier")
         if status not in {"answered", "empty", "skipped"}:
             raise ValueError("Unsupported response status.")
         return self._request(
@@ -132,6 +145,7 @@ class FamilySessionApiClient:
         self, session_id: str, *, token: str, purpose: str,
         decision: str, policy_version: str,
     ) -> dict[str, Any]:
+        _validate_identifier(session_id, "session identifier")
         if purpose not in {"session_persistence", "counsellor_contact", "optional_analytics"}:
             raise ValueError("Unsupported consent purpose.")
         if decision not in {"granted", "declined", "withdrawn"}:
