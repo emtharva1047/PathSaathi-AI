@@ -155,3 +155,35 @@ def test_create_rejects_unknown_locale_and_policy_version() -> None:
         with pytest.raises(ValueError):
             client.create(learner_locale="en", parent_locale="mr", policy_version=" ")
     mocked.assert_not_called()
+
+
+@pytest.mark.parametrize("session_id", ["", "../other", "session/child", "session?x=1", "session%2Fchild"])
+def test_read_rejects_unsafe_session_path_before_network_call(session_id: str) -> None:
+    client = FamilySessionApiClient("http://localhost:8000")
+    with patch("app.family_session_client.urlopen") as mocked:
+        with pytest.raises(ValueError):
+            client.read(session_id, token=TOKEN)
+    mocked.assert_not_called()
+
+
+@pytest.mark.parametrize("prompt_id", ["", "../consent", "prompt/other", "prompt?x=1"])
+def test_save_rejects_unsafe_prompt_path_before_network_call(prompt_id: str) -> None:
+    client = FamilySessionApiClient("http://localhost:8000")
+    with patch("app.family_session_client.urlopen") as mocked:
+        with pytest.raises(ValueError):
+            client.save_response(
+                "session-1", prompt_id, token=TOKEN,
+                status="answered", selected_values=[],
+            )
+    mocked.assert_not_called()
+
+
+def test_consent_update_rejects_unsafe_session_path_before_network_call() -> None:
+    client = FamilySessionApiClient("http://localhost:8000")
+    with patch("app.family_session_client.urlopen") as mocked:
+        with pytest.raises(ValueError):
+            client.update_consent(
+                "../other", token=TOKEN, purpose="session_persistence",
+                decision="withdrawn", policy_version="family-v2",
+            )
+    mocked.assert_not_called()
