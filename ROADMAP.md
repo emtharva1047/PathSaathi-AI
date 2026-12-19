@@ -312,3 +312,17 @@ The retrieval service returns each source record independently; it does not pool
 
 
 | 2026-12-16 | Merged PR [#67](https://github.com/emtharva1047/PathSaathi-AI/pull/67) as [6e5ecde](https://github.com/emtharva1047/PathSaathi-AI/commit/6e5ecdebd7dd0ec8037cf159fbc78731dfa1f84e). Its GitHub Actions run [#247](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/49451862356) passed compilation, Ruff, Pytest and the live FastAPI/Streamlit smoke check. The merged-main push run [#248](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/49709325865) was still in progress when this note was prepared; do not treat the new main head as green until that run completes. The PR adds exact-scope, freshness- and provenance-gated deterministic retrieval with explicit insufficient-evidence behaviour. No real SIH outcome dataset or LLM integration is claimed. |
+
+
+
+## Day 46/60 — 17 December 2026: deterministic bilingual answer envelope
+
+- [x] Add a typed English/Marathi answer envelope over the existing exact-scope retrieval result.
+- [x] Preserve source IDs, publisher/URL, metric definition/value semantics, geography, trade, cohort, observation period, denominator, sample size, follow-up period and verification date per citation.
+- [x] Keep observations independent; do not pool metrics or infer missing values. Missing/incomplete evidence returns an explicit insufficient-evidence response.
+- [x] Mark Marathi copy as draft requiring fluent human review; deterministic answers do not require an LLM provider.
+- [x] Add focused tests for English, Marathi, denominator/provenance preservation, unknown/insufficient evidence and invalid locale.
+- [ ] Run compileall, Ruff, Pytest and the live-stack smoke check in GitHub Actions before merge.
+- [ ] Continue with the no-tool optional LLM adapter and safe provider-failure fallback; PDF reporting remains outstanding.
+
+This increment formats only evidence already approved by `services.evidence_retrieval`. It does not claim the SIH dummy dataset is available, does not create labour-market facts, and does not send family data to an LLM. Phase 5 UI/callback and Phase 7 admin-view carryover remain open. The fixed 31 December 2026 deadline is unchanged.
