@@ -326,3 +326,13 @@ The retrieval service returns each source record independently; it does not pool
 - [ ] Continue with the no-tool optional LLM adapter and safe provider-failure fallback; PDF reporting remains outstanding.
 
 This increment formats only evidence already approved by `services.evidence_retrieval`. It does not claim the SIH dummy dataset is available, does not create labour-market facts, and does not send family data to an LLM. Phase 5 UI/callback and Phase 7 admin-view carryover remain open. The fixed 31 December 2026 deadline is unchanged.
+
+## Day 49/60 — 20 December 2026: Phase 8 release-readiness gate
+
+- [x] Record a release/deployment gate covering API + Streamlit hosting topology, environment configuration, PostgreSQL operations, CI, privacy, product acceptance and deployed end-to-end evidence in [PHASE8_RELEASE_READINESS.md](docs/PHASE8_RELEASE_READINESS.md).
+- [x] Verify main head `60a62f499811ac668186a550a3640e6bdc947528` through GitHub Actions push run [#252](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50437128263): dependency installation, compileall, Ruff, Pytest and the live FastAPI/Streamlit health-client smoke check all completed successfully.
+- [ ] Verify PR [#69](https://github.com/emtharva1047/PathSaathi-AI/pull/69) checks before merge; its path-identifier hardening is not yet part of main.
+- [ ] Complete Streamlit consent/token handoff/save/reload/withdrawal, truthful callback queue and retention/deletion controls in issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56).
+- [ ] Complete Phase 8 production PostgreSQL, migrations and deployment in issue [#11](https://github.com/emtharva1047/PathSaathi-AI/issues/11), using synthetic data only until privacy/authentication gates pass.
+
+The release-readiness document is a gate, not evidence of deployment. Main CI is green at the recorded head, but public deployment and production family-data readiness are not claimed. SIH dataset issue #5 and human/device accessibility validation issue #14 remain external blockers. The 31 December 2026 deadline remains fixed.
