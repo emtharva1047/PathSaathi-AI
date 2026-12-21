@@ -1,7 +1,7 @@
 # Phase 8 — Release Readiness and Deployment Gate
 
 **Owner-approved release window:** 19–31 December 2026 (Days 48–60).  
-**Status checked:** 20 December 2026 (Day 49/60).  
+**Status checked:** 21 December 2026 (Day 50/60).  
 **Deadline:** 31 December 2026. This checklist does not extend the 60-day plan.
 
 This document is the release gate for the portfolio deployment. A green CI run is necessary but is not evidence that the application is safe for real family data or that a hosted deployment works.
@@ -42,8 +42,8 @@ The default SQLite URL is for local development only. Do not use a local SQLite 
 
 - [x] Confirm main head and latest push workflow.
 - [x] Confirm compileall, Ruff, Pytest and live-process smoke-check steps succeeded in run #252.
-- [ ] Verify PR #69's own CI result; merge only after all required checks pass and review its exact diff.
-- [ ] Re-run and verify CI on the resulting main head after merge.
+- [x] Review and merge PR [#69](https://github.com/emtharva1047/PathSaathi-AI/pull/69) as [4d4f82a](https://github.com/emtharva1047/PathSaathi-AI/commit/4d4f82a5125d220d409e83c288481412d1f4d58f) after PR Actions run [#253](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50511620163) passed compilation, Ruff, Pytest and the live-stack smoke check.
+- [ ] Verify merged-main push run [#256](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50720878380); it was queued at the Day 50 review.
 - [ ] Ensure no committed secrets, local database files, real learner records or unlabelled synthetic outcomes.
 
 ### Gate B — database and operations
@@ -89,3 +89,8 @@ The default SQLite URL is for local development only. Do not use a local SQLite 
 ## Day 49 decision
 
 The repository's main-branch CI is green at the recorded head, but the application is **not release-ready for real family data**. The highest-risk remaining product work is the family-session Streamlit integration and privacy/identity controls in issue #56. Deployment work in issue #11 must be limited to synthetic-data portfolio validation until those controls are implemented and reviewed. Keep the deadline fixed at 31 December 2026.
+
+
+## Day 50 update — 21 December 2026
+
+The family-session API client now rejects unsafe session and prompt path identifiers before network access. PR #69 was merged after its dedicated CI run #253 passed. This is a client-side hardening change only: the Streamlit save/reload/withdrawal journey, callback queue, retention/deletion and production participant authentication remain open. Merged-main run #256 was queued when this document was updated, so the new main head is not yet declared green. The release remains unsuitable for real family data, and the 31 December 2026 deadline is unchanged.
