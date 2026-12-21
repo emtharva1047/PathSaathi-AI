@@ -336,3 +336,16 @@ This increment formats only evidence already approved by `services.evidence_retr
 - [ ] Complete Phase 8 production PostgreSQL, migrations and deployment in issue [#11](https://github.com/emtharva1047/PathSaathi-AI/issues/11), using synthetic data only until privacy/authentication gates pass.
 
 The release-readiness document is a gate, not evidence of deployment. Main CI is green at the recorded head, but public deployment and production family-data readiness are not claimed. SIH dataset issue #5 and human/device accessibility validation issue #14 remain external blockers. The 31 December 2026 deadline remains fixed.
+
+
+## Day 50/60 — 21 December 2026: family-session API client hardening
+
+- [x] Validate session and prompt identifiers against a strict 1–128 character allow-list before constructing family-session API paths.
+- [x] Reject traversal strings, path separators, query delimiters and percent-encoded separator attempts before any network request.
+- [x] Add regression tests proving unsafe read, response-write and consent-update identifiers fail before `urlopen`.
+- [x] Merge [PR #69](https://github.com/emtharva1047/PathSaathi-AI/pull/69) as [4d4f82a](https://github.com/emtharva1047/PathSaathi-AI/commit/4d4f82a5125d220d409e83c288481412d1f4d58f).
+- [x] Verify PR Actions run [#253](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50511620163): compileall, Ruff, Pytest and the live FastAPI/Streamlit smoke check all passed.
+- [ ] Verify merged-main push run [#256](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50720878380), which was queued at the time of this update.
+- [ ] Continue issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56): Streamlit consent/token handoff/save/reload/withdrawal and truthful callback request queue.
+
+This increment hardens the existing API client only. It does not complete Streamlit persistence integration, secure participant enrolment, callback delivery, retention/deletion, production authentication or real-family-data readiness. The 31 December 2026 deadline remains fixed.
