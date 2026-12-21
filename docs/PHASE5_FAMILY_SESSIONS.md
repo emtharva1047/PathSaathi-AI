@@ -66,3 +66,13 @@ The repository leaves commit/rollback to the request service boundary. Tests use
 - [ ] Retention/deletion controls and production authentication/access safeguards.
 
 The API client is transport infrastructure only. It does not constitute a completed Streamlit integration or a live counsellor connection. Keep synthetic data only; the prototype tokens are not identity verification. The 31 December 2026 deadline remains fixed.
+
+
+## API client hardening — 21 December 2026 (Day 50/60)
+
+- [x] Reject unsafe session identifiers in participant reads and consent updates before making a request.
+- [x] Reject unsafe session and prompt identifiers in response writes before making a request.
+- [x] Restrict path identifiers to ASCII letters, digits, underscore and hyphen, with a 128-character maximum. This prevents slash, dot-segment, query, fragment and percent-encoding path manipulation at the client boundary.
+- [x] Merge [PR #69](https://github.com/emtharva1047/PathSaathi-AI/pull/69) as [4d4f82a](https://github.com/emtharva1047/PathSaathi-AI/commit/4d4f82a5125d220d409e83c288481412d1f4d58f); PR Actions run [#253](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50511620163) passed compileall, Ruff, Pytest and the live-stack smoke check.
+
+This validation closes a client-side path-construction gap; it does not replace server-side authorisation. The Streamlit workflow still does not persist answers through this client. Both bearer capabilities are still returned by the prototype bootstrap endpoint to its creator, so this is not secure participant enrolment or identity verification. Do not use real family data.
