@@ -154,16 +154,25 @@ def render_persistent_family_session(st: Any, locale: str) -> None:
                 except (FamilySessionApiError, ValueError, KeyError):
                     st.error(copy["not_connected"])
 
-        session_id = st.text_input(
-            copy["session"],
-            value=st.session_state.get("persistent_family_session_id", ""),
-            key="persistent_family_session_id_input",
+        session_id = (
+            st.text_input(
+                copy["session"],
+                value=st.session_state.get("persistent_family_session_id", ""),
+                key="persistent_family_session_id_input",
+            )
+            or ""
         ).strip()
         role = st.selectbox(copy["role"], ["learner", "parent"],
                             format_func=lambda value: copy[value],
                             key="persistent_family_role")
-        token = st.text_input(copy["token"], type="password",
-                              key=f"persistent_token_{role}").strip()
+        token = (
+            st.text_input(
+                copy["token"],
+                type="password",
+                key=f"persistent_token_{role}",
+            )
+            or ""
+        ).strip()
         if st.button(copy["open"], key="persistent_open_session"):
             if not session_id or not token:
                 st.error(copy["invalid"])
