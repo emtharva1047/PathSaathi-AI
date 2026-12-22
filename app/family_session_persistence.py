@@ -68,7 +68,7 @@ def _copy(locale: str) -> dict[str, str]:
         "save": "Save response",
         "skip": "Skip this question",
         "withdraw": "Withdraw persistence consent",
-        "prototype": "Synthetic demo only. These tokens do not verify real-world identity. Never share a participant token with anyone else.",
+        "prototype": "Synthetic demo only. The two checkboxes do not verify identity or independent consent. Tokens do not verify identity; never share a participant token.",
         "created": "Session created. Hand each token privately to its matching participant.",
         "loaded": "Responses visible to your role have been loaded.",
         "withdrawn": "Persistence consent withdrawn. The session is now closed.",
