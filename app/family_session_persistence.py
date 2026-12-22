@@ -1,9 +1,10 @@
 """Streamlit bridge for consent-aware persistent family counselling sessions.
 
-The prototype keeps bearer capabilities out of Streamlit session state. Each
-participant pastes their own capability when opening their role-specific view.
-The bootstrap screen still displays both capabilities to the creator; this is
-for synthetic local demonstrations only, not production identity verification.
+The prototype keeps bearer capabilities in Streamlit's server-side session
+state while the active browser session is open; it does not write them to the
+project database. The bootstrap screen displays both capabilities to the
+creator. This is for synthetic local demonstrations only, not production
+identity verification or independent consent authentication.
 """
 from __future__ import annotations
 
@@ -44,7 +45,7 @@ def _copy(locale: str) -> dict[str, str]:
             "save": "उत्तर जतन करा",
             "skip": "हा प्रश्न वगळा",
             "withdraw": "जतन करण्याची संमती मागे घ्या",
-            "prototype": "फक्त कृत्रिम डेमोसाठी. हे कोड खऱ्या ओळखीची खात्री देत नाहीत. कोड इतरांशी शेअर करू नका.",
+            "prototype": "फक्त कृत्रिम डेमोसाठी. दोन चेकबॉक्स स्वतंत्र ओळख किंवा संमती पडताळत नाहीत. प्रवेश कोड ओळख सिद्ध करत नाहीत; ते शेअर करू नका.",
             "created": "सत्र तयार झाले. प्रत्येक कोड संबंधित व्यक्तीलाच स्वतंत्रपणे द्या.",
             "loaded": "तुमच्या भूमिकेसाठी उपलब्ध उत्तरे लोड झाली.",
             "withdrawn": "जतन करण्याची संमती मागे घेतली. सत्र बंद झाले.",
