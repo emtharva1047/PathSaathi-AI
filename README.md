@@ -18,7 +18,7 @@ See [SIH requirement mapping](docs/PROBLEM_STATEMENT_MAPPING.md) and [project re
 - Guided learner profile capture and transparent advisory pathway shortlisting; no validated aptitude or psychometric testing.
 - Qualification/course explorer with NCVET/NQR provenance.
 - Outcome evidence model preserving trade/provider/region/cohort granularity and metric definitions.
-- Guided joint learner-parent conversation with role-separated questions, parent self-reported concerns and a session-only review; persistent shared sessions and consent are Phase 5.
+- Guided joint learner-parent conversation with role-separated questions, parent self-reported concerns and an optional persistent-session prototype with dual consent declarations, role-scoped tokens, save/reload and withdrawal. The prototype is not production identity verification.
 - Retrieval-grounded AI explanations with source links and explicit unknowns.
 - Counsellor callback/follow-up request queue until a real partner is connected.
 - Aggregate admin analytics based on opt-in events and self-reported feedback.
