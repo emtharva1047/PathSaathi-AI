@@ -331,6 +331,9 @@ def test_offline_ui_shows_localised_status_and_keeps_each_page_usable(
         ],
         "pathways": [copy["back"]],
     }
+    if page == "conversation":
+        persistent = persistent_copy(locale)
+        expected_buttons[page].extend([persistent["create"], persistent["open"]])
     assert fake_streamlit.buttons == expected_buttons[page]
 
 
