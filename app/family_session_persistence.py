@@ -115,6 +115,9 @@ def _render_role_responses(st: Any, locale: str, client: FamilySessionApiClient,
                     status="answered" if selected else "empty",
                     selected_values=list(selected),
                 )
+                st.session_state["persistent_family_view"] = client.read(
+                    session_id, token=token
+                )
                 st.success(copy["loaded"])
             except (FamilySessionApiError, ValueError):
                 st.error(copy["not_connected"])
@@ -123,6 +126,9 @@ def _render_role_responses(st: Any, locale: str, client: FamilySessionApiClient,
                 client.save_response(
                     session_id, prompt.prompt_id, token=token,
                     status="skipped", selected_values=[],
+                )
+                st.session_state["persistent_family_view"] = client.read(
+                    session_id, token=token
                 )
                 st.success(copy["loaded"])
             except (FamilySessionApiError, ValueError):
