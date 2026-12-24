@@ -91,3 +91,15 @@ PR [#70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) adds a bilingual
 **Security boundary:** the two checkboxes are declarations, not independently authenticated consent. The current API returns both participant tokens to the creator; the UI therefore remains a local synthetic demonstration, not real-world identity verification. Tokens are held in Streamlit server-side session state during the active browser session and are not written to the project database by this UI. Production requires secure separate participant enrolment/handoff, token lifecycle controls, TLS, access logging review, consent evidence appropriate to minors, retention/deletion procedures and legal/privacy review.
 
 The PR is open and its latest GitHub Actions checks have not yet been observed. No merge or passing test result is claimed. Callback queue, deletion/retention controls and production authentication remain outstanding. Do not use real family data.
+
+
+## Streamlit persistent-session integration — 24 December 2026 (Day 52/60)
+
+- [x] Merge [PR #70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) as [a9ce8ef](https://github.com/emtharva1047/PathSaathi-AI/commit/a9ce8ef8f74a27fb5f7e588d332a766e5c4791b5).
+- [x] Verify PR Actions run [#269](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/51262435093): compileall, Ruff, **377 Pytest tests** and live FastAPI/Streamlit process smoke check passed; one Starlette/httpx deprecation warning was emitted.
+- [x] Add bilingual dual-consent declarations, participant role/token entry, authorised reload, role-visible response save/skip and persistence withdrawal in Streamlit.
+- [x] Keep the session-only conversation usable when the persistent API is offline.
+
+The GitHub Actions run validated the PR merge ref; no separate post-merge `push` run for the squash commit was returned by the Actions lookup. The UI remains a local synthetic demonstration: the bootstrap API returns both tokens to its creator, checkboxes do not authenticate independent consent, and the prototype must not be used with real learner/family data.
+
+**Still outstanding:** truthful counsellor callback/follow-up queue; retention/deletion controls; secure participant enrolment, token expiry/rotation/revocation and production authentication; human Marathi/device/accessibility validation. No live counsellor delivery is connected. Issue #56 remains open. The 31 December 2026 deadline is unchanged.
