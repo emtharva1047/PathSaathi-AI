@@ -15,6 +15,7 @@ from app.qualification_flow import (
 )
 from app.profile_flow import render_profile_capture
 from app.counselling_flow import render_joint_counselling
+from app.family_session_persistence import render_persistent_family_session
 from app.read_aloud import render_read_aloud
 from app.outcome_import_flow import render_outcome_import
 from app.course_explorer import render_course_explorer
@@ -253,6 +254,7 @@ def main() -> None:
         st.title(copy["conversation_heading"])
         st.write(copy["conversation_description"])
         render_joint_counselling(st, locale)
+        render_persistent_family_session(st, locale)
         read_aloud_text = " ".join((copy["conversation_heading"], copy["conversation_description"]))
     else:
         st.title(copy["pathways_heading"])

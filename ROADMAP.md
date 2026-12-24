@@ -349,3 +349,17 @@ The release-readiness document is a gate, not evidence of deployment. Main CI is
 - [ ] Continue issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56): Streamlit consent/token handoff/save/reload/withdrawal and truthful callback request queue.
 
 This increment hardens the existing API client only. It does not complete Streamlit persistence integration, secure participant enrolment, callback delivery, retention/deletion, production authentication or real-family-data readiness. The 31 December 2026 deadline remains fixed.
+
+
+## Day 51/60 — 22 December 2026: Streamlit persistent family-session workflow
+
+- [x] Add a bilingual persistent-session panel to the existing family conversation page.
+- [x] Require separate learner and parent persistence-consent declarations before session creation; the UI does not treat a skipped counselling answer as consent.
+- [x] Add role-specific participant token entry, server-authorised session reload, role-visible response save/skip actions and persistence-consent withdrawal.
+- [x] Keep the existing session-only counselling path available when the API is offline.
+- [x] Add unit tests for the strict dual-consent gate.
+- [ ] Validate PR [#70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) with compileall, Ruff, Pytest and live-stack smoke check before merge.
+- [ ] Add an honest callback/follow-up request queue and retention/deletion controls; keep issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56) open.
+- [ ] Complete the remaining Phase 6 LLM/PDF and Phase 7 admin/privacy work, then Phase 8 deployment and end-to-end release gates.
+
+The current panel is a synthetic local prototype. Its two checkboxes are consent declarations, not independently authenticated consent; the bootstrap API returns both role tokens to the creator, and entered tokens are held in Streamlit server-side session state for the active browser session. This is not production identity/authentication and must not be used with real learner/family data. No callback is delivered to a counsellor. PR checks have not yet been observed for the latest head, and no test pass or merge is claimed. The fixed 31 December 2026 deadline remains unchanged.

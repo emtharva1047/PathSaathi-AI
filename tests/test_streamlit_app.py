@@ -316,7 +316,12 @@ def test_offline_ui_shows_localised_status_and_keeps_each_page_usable(
             )
         )
     assert fake_streamlit.progress_calls == expected_progress
-    assert fake_streamlit.expanders == [copy["help_title"]]
+    expected_expanders = [copy["help_title"]]
+    if page == "conversation":
+        from app.family_session_persistence import _copy as persistent_copy
+
+        expected_expanders.append(persistent_copy(locale)["title"])
+    assert fake_streamlit.expanders == expected_expanders
     expected_buttons = {
         "home": [copy["next"]],
         "profile": [PROFILE_COPY[locale]["next"]],
@@ -326,6 +331,9 @@ def test_offline_ui_shows_localised_status_and_keeps_each_page_usable(
         ],
         "pathways": [copy["back"]],
     }
+    if page == "conversation":
+        persistent = persistent_copy(locale)
+        expected_buttons[page].extend([persistent["create"], persistent["open"]])
     assert fake_streamlit.buttons == expected_buttons[page]
 
 

@@ -76,3 +76,18 @@ The API client is transport infrastructure only. It does not constitute a comple
 - [x] Merge [PR #69](https://github.com/emtharva1047/PathSaathi-AI/pull/69) as [4d4f82a](https://github.com/emtharva1047/PathSaathi-AI/commit/4d4f82a5125d220d409e83c288481412d1f4d58f); PR Actions run [#253](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/50511620163) passed compileall, Ruff, Pytest and the live-stack smoke check.
 
 This validation closes a client-side path-construction gap; it does not replace server-side authorisation. The Streamlit workflow still does not persist answers through this client. Both bearer capabilities are still returned by the prototype bootstrap endpoint to its creator, so this is not secure participant enrolment or identity verification. Do not use real family data.
+
+
+## Streamlit integration increment — 22 December 2026 (Day 51/60)
+
+PR [#70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) adds a bilingual persistent-session panel below the existing session-only family conversation. The panel:
+
+- requires separate learner and parent persistence-consent declarations before calling session creation;
+- displays the two role-scoped bootstrap capabilities for this synthetic prototype and allows each role to enter its own token;
+- reads the server-filtered response view and only renders prompts owned by the selected role plus shared prompts;
+- supports saving answered/empty states, recording skipped states and withdrawing persistence consent;
+- retains the existing session-only conversation when the API is unavailable.
+
+**Security boundary:** the two checkboxes are declarations, not independently authenticated consent. The current API returns both participant tokens to the creator; the UI therefore remains a local synthetic demonstration, not real-world identity verification. Tokens are held in Streamlit server-side session state during the active browser session and are not written to the project database by this UI. Production requires secure separate participant enrolment/handoff, token lifecycle controls, TLS, access logging review, consent evidence appropriate to minors, retention/deletion procedures and legal/privacy review.
+
+The PR is open and its latest GitHub Actions checks have not yet been observed. No merge or passing test result is claimed. Callback queue, deletion/retention controls and production authentication remain outstanding. Do not use real family data.
