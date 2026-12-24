@@ -358,8 +358,21 @@ This increment hardens the existing API client only. It does not complete Stream
 - [x] Add role-specific participant token entry, server-authorised session reload, role-visible response save/skip actions and persistence-consent withdrawal.
 - [x] Keep the existing session-only counselling path available when the API is offline.
 - [x] Add unit tests for the strict dual-consent gate.
-- [ ] Validate PR [#70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) with compileall, Ruff, Pytest and live-stack smoke check before merge.
+- [x] Merge PR [#70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) as [a9ce8ef](https://github.com/emtharva1047/PathSaathi-AI/commit/a9ce8ef8f74a27fb5f7e588d332a766e5c4791b5) after Actions run [#269](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/51262435093) passed compileall, Ruff, **377 Pytest tests** and the live FastAPI/Streamlit process smoke check (one Starlette/httpx deprecation warning).
 - [ ] Add an honest callback/follow-up request queue and retention/deletion controls; keep issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56) open.
 - [ ] Complete the remaining Phase 6 LLM/PDF and Phase 7 admin/privacy work, then Phase 8 deployment and end-to-end release gates.
 
 The current panel is a synthetic local prototype. Its two checkboxes are consent declarations, not independently authenticated consent; the bootstrap API returns both role tokens to the creator, and entered tokens are held in Streamlit server-side session state for the active browser session. This is not production identity/authentication and must not be used with real learner/family data. No callback is delivered to a counsellor. PR checks have not yet been observed for the latest head, and no test pass or merge is claimed. The fixed 31 December 2026 deadline remains unchanged.
+
+
+## Day 52/60 — 24 December 2026: persistent family-session UI validated and merged
+
+- [x] Integrate the existing consent-aware family-session API client into the bilingual Streamlit family conversation page.
+- [x] Require both learner and parent persistence-consent declarations before session bootstrap; clearly disclose that these are prototype declarations, not independent identity or consent verification.
+- [x] Support role-specific token entry, server-authorised reload, role-scoped response save/skip and persistence withdrawal.
+- [x] Preserve the original session-only counselling path when the API is unavailable.
+- [x] Merge PR [#70](https://github.com/emtharva1047/PathSaathi-AI/pull/70) as [a9ce8ef](https://github.com/emtharva1047/PathSaathi-AI/commit/a9ce8ef8f74a27fb5f7e588d332a766e5c4791b5).
+- [x] Verify PR Actions run [#269](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/51262435093): Python 3.12 dependency installation, compileall, Ruff, **377 Pytest tests** and the live FastAPI/Streamlit process smoke check all passed. One Starlette/httpx deprecation warning remains.
+- [ ] Add the truthful counsellor callback/follow-up request queue and retention/deletion controls; keep issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56) open until its acceptance criteria are met.
+
+The PR validation run tested GitHub's merge ref. A separate post-merge `push` run for the squash commit was not returned by the Actions lookup, so do not claim a merged-main push run is green. The bootstrap endpoint returns both role tokens to the creator and the checkboxes are declarations only; this remains a synthetic local prototype, not secure participant enrolment or production identity verification. No counsellor delivery is connected, and real learner/family data must not be used. Phase 6 LLM/PDF, Phase 7 dashboard/access control and Phase 8 deployment/release checks remain incomplete. The 31 December 2026 deadline is unchanged.
