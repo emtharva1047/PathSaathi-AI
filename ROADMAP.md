@@ -365,7 +365,7 @@ This increment hardens the existing API client only. It does not complete Stream
 The current panel is a synthetic local prototype. Its two checkboxes are consent declarations, not independently authenticated consent; the bootstrap API returns both role tokens to the creator, and entered tokens are held in Streamlit server-side session state for the active browser session. This is not production identity/authentication and must not be used with real learner/family data. No callback is delivered to a counsellor. PR checks have not yet been observed for the latest head, and no test pass or merge is claimed. The fixed 31 December 2026 deadline remains unchanged.
 
 
-## Day 52/60 — 24 December 2026: persistent family-session UI validated and merged
+## Day 53/60 — 24 December 2026: persistent family-session UI validated and merged
 
 - [x] Integrate the existing consent-aware family-session API client into the bilingual Streamlit family conversation page.
 - [x] Require both learner and parent persistence-consent declarations before session bootstrap; clearly disclose that these are prototype declarations, not independent identity or consent verification.
