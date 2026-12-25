@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -48,9 +49,6 @@ def _consent(client: TestClient, session_id: str, token: str, decision: str) -> 
         },
     )
     assert response.status_code == 200
-
-
-import pytest
 
 
 @pytest.fixture
