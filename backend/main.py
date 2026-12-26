@@ -13,6 +13,7 @@ from backend.dependencies import dispose_database
 from backend.routes.catalogue import router as catalogue_router
 from backend.routes.health import router as health_router
 from backend.routes.family_sessions import router as family_sessions_router
+from backend.routes.follow_up import router as follow_up_router
 from core.config import settings
 from core.logging_config import configure_logging
 
@@ -39,6 +40,7 @@ app = FastAPI(
 app.include_router(health_router)
 app.include_router(catalogue_router)
 app.include_router(family_sessions_router)
+app.include_router(follow_up_router)
 
 
 @app.exception_handler(Exception)
