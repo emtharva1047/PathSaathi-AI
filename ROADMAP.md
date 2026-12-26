@@ -376,3 +376,15 @@ The current panel is a synthetic local prototype. Its two checkboxes are consent
 - [ ] Add the truthful counsellor callback/follow-up request queue and retention/deletion controls; keep issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56) open until its acceptance criteria are met.
 
 The PR validation run tested GitHub's merge ref. A separate post-merge `push` run for the squash commit was not returned by the Actions lookup, so do not claim a merged-main push run is green. The bootstrap endpoint returns both role tokens to the creator and the checkboxes are declarations only; this remains a synthetic local prototype, not secure participant enrolment or production identity verification. No counsellor delivery is connected, and real learner/family data must not be used. Phase 6 LLM/PDF, Phase 7 dashboard/access control and Phase 8 deployment/release checks remain incomplete. The 31 December 2026 deadline is unchanged.
+
+
+## Day 55/60 — 26 December 2026: consent-gated counsellor follow-up queue
+
+- [x] Merge [PR #71](https://github.com/emtharva1047/PathSaathi-AI/pull/71) as [bc94b12](https://github.com/emtharva1047/PathSaathi-AI/commit/bc94b125dea22921816248617e89da2bf5f8aa4b).
+- [x] Add a participant-scoped FastAPI follow-up request queue. Creation requires that participant's latest persistence and counsellor-contact consent; reads are private to the requesting participant; allowed reasons are fixed categories and duplicate open requests are rejected.
+- [x] Store no phone, email, address or free-text conversation in the queue. Requests remain in the truthful `requested` state; no notification or counsellor delivery is claimed.
+- [x] Verify PR-head GitHub Actions run [#277](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/51716005016): dependency installation, compileall, Ruff, Pytest and the live FastAPI/Streamlit health-client smoke check passed.
+- [ ] Verify the post-merge `push` workflow for the new main commit; it had not appeared in the Actions lookup at the time of this update.
+- [ ] Complete the Streamlit follow-up request journey, retention/deletion controls and production identity/access safeguards in issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56).
+
+This is a local follow-up request queue only. Prototype bearer tokens are not identity verification; do not use real learner/family data. The fixed 31 December 2026 deadline remains unchanged.
