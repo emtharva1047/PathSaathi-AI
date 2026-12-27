@@ -187,3 +187,45 @@ def test_consent_update_rejects_unsafe_session_path_before_network_call() -> Non
                 decision="withdrawn", policy_version="family-v2",
             )
     mocked.assert_not_called()
+
+ 
+def test_create_follow_up_sends_fixed_reason_with_participant_token() -> None:
+    client = FamilySessionApiClient("http://localhost:8000")
+    with patch(
+        "app.family_session_client.urlopen",
+        return_value=StubResponse({"request_id": "req-1", "status": "requested"}),
+    ) as mocked:
+        result = client.create_follow_up("session-1", token=TOKEN, reason="safety")
+
+    request = mocked.call_args.args[0]
+    assert result["request_id"] == "req-1"
+    assert request.full_url.endswith(
+        "/api/v1/family-sessions/session-1/follow-up-requests"
+    )
+    assert request.method == "POST"
+    assert request.get_header("Authorization") == f"Bearer {TOKEN}"
+    assert json.loads(request.data) == {"reason": "safety"}
+
+
+def test_list_follow_ups_accepts_participant_scoped_list_response() -> None:
+    client = FamilySessionApiClient("http://localhost:8000")
+    payload = [{"request_id": "req-1", "status": "requested"}]
+    with patch(
+        "app.family_session_client.urlopen",
+        return_value=StubResponse(payload),
+    ) as mocked:
+        result = client.list_follow_ups("session-1", token=TOKEN)
+
+    request = mocked.call_args.args[0]
+    assert result == payload
+    assert request.method == "GET"
+    assert request.get_header("Authorization") == f"Bearer {TOKEN}"
+
+
+@pytest.mark.parametrize("reason", ["", "unrestricted", "../other"])
+def test_create_follow_up_rejects_unapproved_reason_before_network_call(reason: str) -> None:
+    client = FamilySessionApiClient("http://localhost:8000")
+    with patch("app.family_session_client.urlopen") as mocked:
+        with pytest.raises(ValueError):
+            client.create_follow_up("session-1", token=TOKEN, reason=reason)
+    mocked.assert_not_called()
