@@ -396,7 +396,18 @@ This is a local follow-up request queue only. Prototype bearer tokens are not id
 - [x] Integrate the queue into the persistent family-session panel in English and Marathi.
 - [x] Require an explicit participant action to grant counsellor-contact consent before submitting a fixed-category request; the API independently enforces persistence and contact consent.
 - [x] Display the participant's own request status and repeat that requests are stored locally and have not been delivered to a counsellor.
-- [ ] Verify PR-head GitHub Actions compileall, Ruff, Pytest and live Streamlit/FastAPI smoke check before calling this increment validated.
+- [x] Verify PR-head GitHub Actions run [#280](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/52048941799): dependency installation, compileall, Ruff, Pytest and the live Streamlit/FastAPI smoke check all passed.
 - [ ] Complete retention/deletion controls, production authentication and independent participant consent safeguards in issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56).
 
 This UI is a synthetic local prototype. It does not contact a counsellor, send notifications or verify participant identity. The bearer capability remains a prototype access mechanism; do not use real learner/family data. The 31 December 2026 deadline remains fixed.
+
+
+## Day 57/60 — 28 December 2026: merge bilingual counsellor follow-up journey
+
+- [x] Verify PR [#72](https://github.com/emtharva1047/PathSaathi-AI/pull/72) head checks in Actions run [#280](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/52048941799): dependency installation, compileall, Ruff, Pytest and the live Streamlit/FastAPI smoke check passed.
+- [x] Merge PR #72 as [ade0eef](https://github.com/emtharva1047/PathSaathi-AI/commit/ade0eeffc4b85a6681431e922f4eb40b99e250d5).
+- [x] Complete the English/Marathi Streamlit follow-up journey with fixed concern categories, explicit participant contact-consent action, participant-scoped request status and clear local-only/not-delivered messaging.
+- [ ] Verify the merged-main push workflow [#281](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/52215889542); it was queued when this entry was written.
+- [ ] Continue issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56): retention/deletion controls, production identity/access safeguards and independent participant consent validation.
+
+The follow-up queue remains local only. No counsellor endpoint, notification or delivery is connected; bearer tokens are prototype capabilities, not identity verification. Use synthetic data only. The 31 December 2026 deadline remains fixed.
