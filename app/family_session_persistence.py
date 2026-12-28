@@ -53,6 +53,19 @@ def _copy(locale: str) -> dict[str, str]:
             "not_connected": "सेवा उपलब्ध नाही. तुमचा सध्याचा स्थानिक मसुदा बदललेला नाही.",
             "invalid": "सत्र किंवा प्रवेश कोड तपासा.",
             "no_prompts": "या भूमिकेसाठी प्रश्न उपलब्ध नाहीत.",
+            "follow_up_title": "समुपदेशकाकडून संपर्काची विनंती",
+            "follow_up_reason": "कशाबद्दल मदत हवी आहे?",
+            "follow_up_reasons": {"income": "उत्पन्न", "safety": "सुरक्षितता", "job_security": "नोकरीची सुरक्षितता", "progression": "पुढील शिक्षण / प्रगती", "other": "इतर"},
+            "follow_up_consent": "माझ्या समुपदेशक संपर्क संमतीची नोंद करा आणि संपर्कासाठी विनंती जतन करा.",
+            "follow_up_submit": "संपर्क विनंती नोंदवा",
+            "follow_up_refresh": "विनंतीची स्थिती तपासा",
+            "follow_up_created": "तुमची विनंती स्थानिक रांगेत नोंदवली आहे.",
+            "follow_up_not_delivered": "ही विनंती समुपदेशकाला पाठवलेली नाही. सध्या कोणतीही समुपदेशन सेवा जोडलेली नाही.",
+            "follow_up_status": "स्थिती",
+            "follow_up_requested": "नोंदवली",
+            "follow_up_pending": "प्रलंबित",
+            "follow_up_closed": "बंद",
+            "follow_up_error": "विनंती नोंदवता आली नाही. संमती आणि सत्राची स्थिती तपासा.",
         }
     return {
         "title": "Persistent family session (prototype)",
@@ -76,6 +89,19 @@ def _copy(locale: str) -> dict[str, str]:
         "not_connected": "The service is unavailable. Your current local draft is unchanged.",
         "invalid": "Check the session ID or participant token.",
         "no_prompts": "No prompts are available for this role.",
+        "follow_up_title": "Request a counsellor follow-up",
+        "follow_up_reason": "What would you like help with?",
+        "follow_up_reasons": {"income": "Income", "safety": "Safety", "job_security": "Job security", "progression": "Further learning / progression", "other": "Other"},
+        "follow_up_consent": "I consent to recording my counsellor-contact permission and saving this follow-up request.",
+        "follow_up_submit": "Record follow-up request",
+        "follow_up_refresh": "Refresh request status",
+        "follow_up_created": "Your request has been recorded in the local queue.",
+        "follow_up_not_delivered": "This request has not been sent to a counsellor. No counselling service is currently connected.",
+        "follow_up_status": "Status",
+        "follow_up_requested": "Recorded",
+        "follow_up_pending": "Pending",
+        "follow_up_closed": "Closed",
+        "follow_up_error": "The request could not be recorded. Check consent and session status.",
     }
 
 
@@ -133,6 +159,76 @@ def _render_role_responses(st: Any, locale: str, client: FamilySessionApiClient,
                 st.success(copy["loaded"])
             except (FamilySessionApiError, ValueError):
                 st.error(copy["not_connected"])
+
+
+def _render_follow_up(
+    st: Any,
+    locale: str,
+    client: FamilySessionApiClient,
+    session_id: str,
+    token: str,
+    role: str,
+    copy: dict[str, Any],
+) -> None:
+    """Offer a consent-gated request and display only this participant's queue."""
+    st.markdown(f"**{copy['follow_up_title']}**")
+    st.caption(copy["follow_up_not_delivered"])
+    reason = st.selectbox(
+        copy["follow_up_reason"],
+        options=["income", "safety", "job_security", "progression", "other"],
+        format_func=copy["follow_up_reasons"].get,
+        key=f"follow_up_reason_{session_id}_{role}",
+    )
+    consent = st.checkbox(
+        copy["follow_up_consent"],
+        key=f"follow_up_contact_consent_{session_id}_{role}",
+    )
+    if st.button(
+        copy["follow_up_submit"],
+        key=f"follow_up_submit_{session_id}_{role}",
+    ):
+        if not consent:
+            st.error(copy["follow_up_error"])
+        else:
+            try:
+                client.update_consent(
+                    session_id,
+                    token=token,
+                    purpose="counsellor_contact",
+                    decision="granted",
+                    policy_version="follow-up-v1",
+                )
+                created = client.create_follow_up(
+                    session_id, token=token, reason=reason
+                )
+                st.session_state[f"follow_up_requests_{session_id}_{role}"] = [created]
+                st.success(copy["follow_up_created"])
+                st.info(copy["follow_up_not_delivered"])
+            except (FamilySessionApiError, ValueError):
+                st.error(copy["follow_up_error"])
+
+    if st.button(
+        copy["follow_up_refresh"],
+        key=f"follow_up_refresh_{session_id}_{role}",
+    ):
+        try:
+            st.session_state[f"follow_up_requests_{session_id}_{role}"] = (
+                client.list_follow_ups(session_id, token=token)
+            )
+        except (FamilySessionApiError, ValueError):
+            st.error(copy["follow_up_error"])
+
+    requests = st.session_state.get(
+        f"follow_up_requests_{session_id}_{role}", []
+    )
+    for item in requests:
+        status_key = f"follow_up_{item.get('status', 'unknown')}"
+        status_label = copy.get(status_key, item.get("status", "unknown"))
+        st.write(
+            f"{copy['follow_up_status']}: {status_label} · "
+            f"{copy['follow_up_reasons'].get(item.get('reason'), item.get('reason', ''))}"
+        )
+        st.caption(copy["follow_up_not_delivered"])
 
 
 def render_persistent_family_session(st: Any, locale: str) -> None:
@@ -197,7 +293,10 @@ def render_persistent_family_session(st: Any, locale: str) -> None:
                 and session_id == view.get("session_id")
                 and token):
             st.caption(f"Session status: {view.get('status', 'unknown')}")
-            _render_role_responses(st, locale, _client(), session_id, token, role, view, copy)
+            active_client = _client()
+            _render_role_responses(st, locale, active_client, session_id, token, role, view, copy)
+            st.divider()
+            _render_follow_up(st, locale, active_client, session_id, token, role, copy)
             if st.button(copy["withdraw"], key=f"persistent_withdraw_{role}"):
                 try:
                     result = _client().update_consent(

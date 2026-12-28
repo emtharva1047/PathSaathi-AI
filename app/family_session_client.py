@@ -93,7 +93,7 @@ class FamilySessionApiClient:
             result = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise FamilySessionApiError(status, "Family-session service returned an invalid response.") from exc
-        if not isinstance(result, dict):
+        if not isinstance(result, (dict, list)):
             raise FamilySessionApiError(status, "Family-session service returned an invalid response.")
         return result
 
@@ -157,3 +157,32 @@ class FamilySessionApiClient:
             token=token,
             payload={"purpose": purpose, "decision": decision, "policy_version": policy_version},
         )
+
+    def create_follow_up(
+        self, session_id: str, *, token: str, reason: str
+    ) -> dict[str, Any]:
+        """Create a participant-owned follow-up request after server-side consent checks."""
+        _validate_identifier(session_id, "session identifier")
+        if reason not in {"income", "safety", "job_security", "progression", "other"}:
+            raise ValueError("Unsupported follow-up reason.")
+        result = self._request(
+            "POST",
+            f"/api/v1/family-sessions/{session_id}/follow-up-requests",
+            token=token,
+            payload={"reason": reason},
+        )
+        if not isinstance(result, dict):
+            raise FamilySessionApiError(200, "Follow-up service returned an invalid response.")
+        return result
+
+    def list_follow_ups(self, session_id: str, *, token: str) -> list[dict[str, Any]]:
+        """List only the authenticated participant's follow-up requests."""
+        _validate_identifier(session_id, "session identifier")
+        result = self._request(
+            "GET",
+            f"/api/v1/family-sessions/{session_id}/follow-up-requests",
+            token=token,
+        )
+        if not isinstance(result, list) or not all(isinstance(item, dict) for item in result):
+            raise FamilySessionApiError(200, "Follow-up service returned an invalid response.")
+        return result

@@ -388,3 +388,15 @@ The PR validation run tested GitHub's merge ref. A separate post-merge `push` ru
 - [ ] Complete the Streamlit follow-up request journey, retention/deletion controls and production identity/access safeguards in issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56).
 
 This is a local follow-up request queue only. Prototype bearer tokens are not identity verification; do not use real learner/family data. The fixed 31 December 2026 deadline remains unchanged.
+
+ 
+## Day 56/60 — 27 December 2026: bilingual Streamlit follow-up request journey
+
+- [x] Add client methods for creating and listing participant-scoped follow-up requests; support the API's JSON-list response with strict method-level shape checks.
+- [x] Integrate the queue into the persistent family-session panel in English and Marathi.
+- [x] Require an explicit participant action to grant counsellor-contact consent before submitting a fixed-category request; the API independently enforces persistence and contact consent.
+- [x] Display the participant's own request status and repeat that requests are stored locally and have not been delivered to a counsellor.
+- [ ] Verify PR-head GitHub Actions compileall, Ruff, Pytest and live Streamlit/FastAPI smoke check before calling this increment validated.
+- [ ] Complete retention/deletion controls, production authentication and independent participant consent safeguards in issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56).
+
+This UI is a synthetic local prototype. It does not contact a counsellor, send notifications or verify participant identity. The bearer capability remains a prototype access mechanism; do not use real learner/family data. The 31 December 2026 deadline remains fixed.
