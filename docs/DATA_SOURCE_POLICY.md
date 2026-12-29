@@ -78,3 +78,17 @@ Sources:
 - NCVET office order on selecting valid NQR qualifications (8 October 2025): https://ncvet.gov.in/wp-content/uploads/2025/10/Office_Order-_Qualifications_from_NQR_and_Issuance_of_Certificates_docx1.pdf
 
 The example is a national qualification record, not a local training-provider offer. It does not establish district availability, seats, fees, admission or employment outcomes. Its entry rules include multiple education/experience alternatives and a minimum-age condition; the current education-only evaluator must not issue an eligibility result for it. Marathi text is a draft translation pending fluent human review. The NQR record state is attributed to the National Qualifications Register (NCVET) and was last checked on 17 November 2026; the qualification file facts are attributed to FICSI. The current-record contract requires record URL, publisher and record verification date in addition to claim-level provenance. Validity and archive state must be checked again before future use.
+
+
+## Official NQR portal migration — reviewed 29 December 2026
+
+NCVET's current public notice states that the National Qualification Register has migrated from the legacy `nqr.gov.in` portal to the active Qualification Repository on KaushalVerse NQR:
+
+- Migration notice (NCVET): https://nqr.gov.in/
+- Active Qualification Repository: https://kaushalverse.ncvet.gov.in/homepage/repository
+- Legacy NQR overview (historical context): https://nqr.gov.in/aboutus
+- Legacy qualification-file guidance (historical context): https://nqr.gov.in/qualificationfile
+
+**Implementation rule:** treat existing legacy NQR URLs and records already curated in this repository as historical source snapshots, not proof that the qualification is currently active or still offered. Before using an individual qualification for current eligibility, progression or counselling, re-find it in the active KaushalVerse repository by qualification code/title, confirm its current version/status/validity and awarding body, and capture the new canonical record and qualification-file URLs plus a fresh verification date. If the record cannot be revalidated, its current status is `unknown` and eligibility/progression claims must be withheld.
+
+Do not infer a one-to-one mapping from an old NQR record ID to a KaushalVerse record ID. Do not silently rewrite archived source links or claim that the migration invalidates previously issued certificates; verify the current record and applicable official transition guidance. The migration notice itself is not evidence of placement, earnings, fees, safety or local provider availability.
