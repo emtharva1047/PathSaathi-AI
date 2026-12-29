@@ -81,3 +81,18 @@ and merged-main run
 both passed Python compilation, Ruff, 176 Pytest tests and the live Streamlit/FastAPI
 offline/online/offline smoke check. Each run recorded one existing Starlette/httpx
 deprecation warning.
+
+
+## Source currency review — 29 December 2026
+
+NCVET now publishes a migration notice stating that the legacy NQR portal has moved to the active KaushalVerse Qualification Repository: https://kaushalverse.ncvet.gov.in/homepage/repository (notice: https://nqr.gov.in/).
+
+The Assistant Baking Technician example above was curated from legacy NQR record 12209 and its linked qualification file, with a source check recorded on 17 November 2026. That is a dated historical snapshot. It is **not** evidence that the same record/version is currently active in the migrated repository. The displayed validity date of 26 August 2027 must not be treated as independently re-confirmed after migration.
+
+Before this example is used for a current learner eligibility or progression decision:
+1. Search the active KaushalVerse repository using the exact qualification code and title.
+2. Confirm the current qualification version, status/validity, awarding body and current qualification-file document.
+3. Store the new canonical record/file URLs and a fresh verification date against the record and each fact.
+4. If the record cannot be matched and verified, expose its current status as unknown and withhold current eligibility/progression claims.
+
+No legacy record ID is assumed to map directly to a KaushalVerse ID. This review changes source-currency handling only; it does not establish new qualification facts or outcomes. The existing curated content remains a historical example until revalidated.
