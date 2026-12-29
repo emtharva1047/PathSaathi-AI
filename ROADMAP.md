@@ -411,3 +411,13 @@ This UI is a synthetic local prototype. It does not contact a counsellor, send n
 - [ ] Continue issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56): retention/deletion controls, production identity/access safeguards and independent participant consent validation.
 
 The follow-up queue remains local only. No counsellor endpoint, notification or delivery is connected; bearer tokens are prototype capabilities, not identity verification. Use synthetic data only. The 31 December 2026 deadline remains fixed.
+
+
+## Day 58/60 — 29 December 2026: NCVET NQR source-currency review
+
+- [x] Re-check current official NCVET qualification-source guidance and identify the migration notice moving the legacy NQR portal to the active KaushalVerse Qualification Repository.
+- [x] Document the active repository URL and distinguish legacy NQR snapshots from currently revalidated qualification records.
+- [x] Add a fail-closed rule: legacy record IDs/validity dates are not assumed current after migration; re-find by qualification code/title and re-verify version, status, awarding body and qualification file before current eligibility/progression use.
+- [ ] Validate this documentation increment through GitHub Actions before merge.
+
+This is a source-governance update, not a claim that the curated Assistant Baking Technician record has been migrated or revalidated. No qualification, placement, earnings, provider or safety facts were added. The official SIH dataset, human/device accessibility review, counsellor partner and production deployment remain external/release gates. The exact 31 December 2026 deadline is unchanged.
