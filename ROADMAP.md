@@ -411,3 +411,14 @@ This UI is a synthetic local prototype. It does not contact a counsellor, send n
 - [ ] Continue issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56): retention/deletion controls, production identity/access safeguards and independent participant consent validation.
 
 The follow-up queue remains local only. No counsellor endpoint, notification or delivery is connected; bearer tokens are prototype capabilities, not identity verification. Use synthetic data only. The 31 December 2026 deadline remains fixed.
+
+
+## Day 59/60 — 30 December 2026: production release gate review
+
+- [x] Inspect the live `main` head and verify merged-main push Actions run [#283](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/52215952111) completed successfully for commit `87cf6e94861935c2085396f37ea8513644caf5a1`.
+- [x] Add [RELEASE_READINESS.md](docs/RELEASE_READINESS.md) with explicit infrastructure, secret-management, migration, security, privacy, evidence, accessibility and end-to-end deployment gates.
+- [x] Record the exact release distinction: a passing main CI workflow is not evidence of production deployment or production family-data readiness.
+- [ ] Provision/verify approved production hosting and managed PostgreSQL, apply reviewed migrations, configure secret-managed settings and verify deployed API/UI/database end to end under issue [#11](https://github.com/emtharva1047/PathSaathi-AI/issues/11).
+- [ ] Resolve remaining family-session retention/deletion and production identity/consent safeguards in [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56); complete human/device accessibility review in [#14](https://github.com/emtharva1047/PathSaathi-AI/issues/14); obtain authorised SIH outcome files in [#5](https://github.com/emtharva1047/PathSaathi-AI/issues/5).
+
+**Release status:** production deployment is not verified. The current tool run does not establish access to an approved hosting account, production database, credentials or deployment URL; no secrets or external infrastructure were provisioned. Keep the deliverable labelled a portfolio prototype unless deployment and all applicable safety gates are evidenced. Day 60 remains 31 December 2026; no schedule extension is authorised.
