@@ -411,3 +411,14 @@ This UI is a synthetic local prototype. It does not contact a counsellor, send n
 - [ ] Continue issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56): retention/deletion controls, production identity/access safeguards and independent participant consent validation.
 
 The follow-up queue remains local only. No counsellor endpoint, notification or delivery is connected; bearer tokens are prototype capabilities, not identity verification. Use synthetic data only. The 31 December 2026 deadline remains fixed.
+
+
+## Day 60/60 — 31 December 2026: final deadline and verified repository status
+
+- [x] Verify the latest main commit: `87cf6e94861935c2085396f37ea8513644caf5a1` (Day 57 bilingual counsellor follow-up journey documentation).
+- [x] Verify merged-main GitHub Actions push run [#283](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/52215952111) for that commit. The `checks` job completed successfully: dependency installation, Python compilation, Ruff, Pytest and live FastAPI/Streamlit health-client smoke check.
+- [x] Reconcile the README with the actual final-day CI evidence and outstanding release gates.
+- [ ] Do not mark Phase 8 or the full SIH product complete: issue [#11](https://github.com/emtharva1047/PathSaathi-AI/issues/11) still tracks PostgreSQL migrations/operations and hosted deployment; issue [#56](https://github.com/emtharva1047/PathSaathi-AI/issues/56) still tracks retention/deletion and production identity/consent safeguards.
+- [ ] Remaining scope also includes retrieval-grounded optional LLM integration and PDF reporting, aggregate admin analytics/access control, authorised SIH outcome data ([#5](https://github.com/emtharva1047/PathSaathi-AI/issues/5)), and human Marathi/target-user/device accessibility validation ([#14](https://github.com/emtharva1047/PathSaathi-AI/issues/14)).
+
+**Final assessment:** the 60-calendar-day window ends today, 31 December 2026. CI is green for the inspected main commit, and the repository contains substantial tested Python, Streamlit and FastAPI implementation. However, green CI is not a deployed end-to-end release. No production PostgreSQL, hosted application, real counsellor delivery, real SIH outcomes, validated Marathi UX or production readiness for family/minor data is claimed. Keep synthetic data only and retain the open issues as explicit limitations; do not extend the owner's deadline or relabel unfinished work as complete.
