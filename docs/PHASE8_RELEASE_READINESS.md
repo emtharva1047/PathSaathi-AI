@@ -94,3 +94,12 @@ The repository's main-branch CI is green at the recorded head, but the applicati
 ## Day 50 update — 21 December 2026
 
 The family-session API client now rejects unsafe session and prompt path identifiers before network access. PR #69 was merged after its dedicated CI run #253 passed. This is a client-side hardening change only: the Streamlit save/reload/withdrawal journey, callback queue, retention/deletion and production participant authentication remain open. Merged-main run #256 was queued when this document was updated, so the new main head is not yet declared green. The release remains unsuitable for real family data, and the 31 December 2026 deadline is unchanged.
+
+
+## Final-day review — 31 December 2026
+
+The latest main commit reviewed for the fixed deadline was `87cf6e94861935c2085396f37ea8513644caf5a1`. Its merged-main push workflow [#283](https://github.com/emtharva1047/PathSaathi-AI/actions/runs/52215952111) completed successfully, including dependency installation, compileall, Ruff, Pytest and the live FastAPI/Streamlit health-client smoke check.
+
+This does not satisfy the production release gates above. The deployed API/Streamlit topology, PostgreSQL migration/backup/restore operations and end-to-end hosted flow have not been verified. The latest family-session UI records local follow-up requests but does not deliver them; prototype bearer capabilities are not identity verification. Retention/deletion, independent consent safeguards and production authentication remain open in issue #56. Retrieval-grounded LLM/PDF and aggregate admin analytics/access control remain outstanding in the roadmap. The authorised SIH dataset (#5) and human Marathi/device validation (#14) are still external dependencies.
+
+**Decision at the 31 December 2026 deadline:** report a tested portfolio prototype with a green CI run, not a production deployment or fully completed SIH solution. Keep synthetic data only. Do not accept real learner/family/minor data. No deadline extension is made by this record.
